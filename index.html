@@ -14,7 +14,7 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont,
         "Segoe UI", sans-serif;
       line-height: 1.4;
-      color: #0a0a0a;
+      color: #111827;
       -webkit-text-size-adjust: 100%;
     }
 
@@ -29,10 +29,15 @@
 
     body {
       margin: 0;
-      padding: 0;
       background: #f4f5f7;
       display: flex;
       justify-content: center;
+    }
+
+    button,
+    input,
+    select {
+      font-family: inherit;
     }
 
     .container {
@@ -53,7 +58,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     h1 {
@@ -75,7 +80,6 @@
     }
 
     .learn-more-panel {
-      display: none;
       margin-bottom: 16px;
       padding: 14px;
       border-radius: 12px;
@@ -111,7 +115,7 @@
       display: grid;
       grid-template-columns:
         repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-      gap: 12px 16px;
+      gap: 14px 16px;
     }
 
     .field {
@@ -135,7 +139,6 @@
       padding: 10px 11px;
       border-radius: 10px;
       border: 1px solid #ccd0d5;
-      font-family: inherit;
       font-size: 16px;
       outline: none;
       background: #ffffff;
@@ -144,8 +147,8 @@
 
     input:focus,
     select:focus {
-      border-color: #17803b;
-      box-shadow: 0 0 0 2px rgba(23, 128, 59, 0.15);
+      border-color: #15803d;
+      box-shadow: 0 0 0 2px rgba(21, 128, 61, 0.15);
     }
 
     select:disabled {
@@ -181,19 +184,7 @@
       min-width: 0;
       cursor: pointer;
       accent-color: #15803d;
-    }
-
-    .slider-wrap {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .slider-value {
-      min-width: 85px;
-      font-weight: 600;
-      color: #111827;
-      text-align: right;
+      margin: 8px 0;
     }
 
     .switch-row {
@@ -298,7 +289,7 @@
 
     .results-summary {
       margin: 16px 0 12px;
-      padding: 16px;
+      padding: 20px;
       background: #f0fdf4;
       border: 1px solid #bbf7d0;
       border-radius: 16px;
@@ -306,26 +297,27 @@
     }
 
     .summary-label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      margin-bottom: 4px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 6px;
     }
 
     .summary-amount {
-      font-size: 2rem;
+      font-size: 2.5rem;
       font-weight: 750;
       line-height: 1.2;
+      overflow-wrap: anywhere;
     }
 
     .summary-percentage {
-      font-size: 1.05rem;
-      font-weight: 600;
-      margin-top: 4px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-top: 6px;
     }
 
     .summary-description {
-      font-size: 0.85rem;
-      margin-top: 8px;
+      font-size: 0.9rem;
+      margin-top: 12px;
       line-height: 1.5;
     }
 
@@ -333,6 +325,12 @@
       background: #fef2f2;
       border-color: #fecaca;
       color: #b3261e;
+    }
+
+    .results-summary.neutral {
+      background: #f8fafc;
+      border-color: #e1e6ee;
+      color: #374151;
     }
 
     .results {
@@ -355,14 +353,21 @@
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: #6b7280;
-      margin-bottom: 6px;
-      font-weight: 600;
+      margin-bottom: 8px;
+      font-weight: 700;
     }
 
     .result-value {
-      font-size: 1.55rem;
+      font-size: 1.7rem;
       font-weight: 750;
-      margin-bottom: 12px;
+      margin-bottom: 4px;
+      overflow-wrap: anywhere;
+    }
+
+    .result-caption {
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-bottom: 14px;
     }
 
     .result-sub {
@@ -375,7 +380,7 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
-      padding: 7px 0;
+      padding: 8px 0;
       border-bottom: 1px solid #e5e7eb;
     }
 
@@ -402,7 +407,7 @@
       color: #15803d !important;
     }
 
-    .after-tax-card {
+    .comparison-card {
       margin-top: 12px;
       padding: 16px;
       border-radius: 14px;
@@ -410,11 +415,29 @@
       border: 1px solid #e1e6ee;
     }
 
-    .after-tax-saving {
-      font-size: 1.35rem;
+    .comparison-saving {
+      font-size: 1.55rem;
+      font-weight: 750;
+      color: #15803d;
+      margin: 10px 0 4px;
+      overflow-wrap: anywhere;
+    }
+
+    .benefit-card {
+      margin-top: 12px;
+      padding: 16px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid #e1e6ee;
+    }
+
+    .benefit-total {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #d1d5db;
+      font-size: 1.3rem;
       font-weight: 700;
       color: #15803d;
-      margin: 8px 0;
     }
 
     .warning {
@@ -477,7 +500,11 @@
       }
 
       .summary-amount {
-        font-size: 1.8rem;
+        font-size: 2.1rem;
+      }
+
+      .results-summary {
+        padding: 16px;
       }
     }
 
@@ -494,7 +521,7 @@
   <div class="container">
     <div class="card">
 
-      <!-- Header -->
+      <!-- HEADER -->
 
       <div class="header-row">
 
@@ -512,80 +539,114 @@
 
       </div>
 
-      <!-- Information -->
+      <!-- LEARN MORE -->
 
-      <div id="learnMorePanel" class="learn-more-panel">
+      <div
+        id="learnMorePanel"
+        class="learn-more-panel hidden"
+      >
 
         <p>
-          SmartDirector is designed for directors of UK limited
-          companies who want to understand the financial
-          benefits of purchasing through their company rather
-          than using personal income.
+          SmartDirector helps directors of UK limited companies
+          understand the financial benefit of purchasing an
+          eligible item through their business rather than
+          paying for the same item personally.
+        </p>
+
+        <p>
+          <strong>Overall financial benefit:</strong>
+          The additional company funds preserved after tax
+          by purchasing through your business instead of
+          extracting personal income to fund the purchase.
+        </p>
+
+        <p>
+          <strong>Business purchase:</strong>
+          The calculator considers the purchase price,
+          recoverable VAT and any applicable Corporation
+          Tax savings.
+        </p>
+
+        <p>
+          <strong>Personal purchase:</strong>
+          The calculator estimates how much money you
+          would need to extract from your company to
+          pay for the same item personally, after
+          applicable personal taxes.
         </p>
 
         <p>
           <strong>Company earnings required:</strong>
-          The amount of pre-tax company earnings needed to
-          fund the purchase, including any taxes arising
-          when money is extracted personally.
-        </p>
-
-        <p>
-          <strong>Effective after-tax cost:</strong>
-          The reduction in company funds after allowing
-          for applicable Corporation Tax relief.
+          The amount of pre-tax company earnings needed
+          to fund each purchase option.
         </p>
 
         <p>
           <strong>Corporation Tax:</strong>
-          The calculator applies the standard small profits
-          rate, main rate and marginal relief calculation.
-          It also accounts for purchases crossing Corporation
-          Tax thresholds.
+          Calculations account for the small profits rate,
+          main rate and marginal relief, including where
+          an expense crosses Corporation Tax thresholds.
         </p>
 
         <p>
-          <strong>Personal taxation:</strong>
-          Salary calculations include Income Tax and
-          applicable National Insurance. Dividend calculations
-          include Corporation Tax and personal dividend tax.
+          <strong>Existing personal savings:</strong>
+          If you already have the money personally,
+          the calculator illustrates the equivalent
+          cost of generating that personal income.
+          Spending existing personal savings does not
+          itself trigger additional Income Tax or
+          dividend tax.
         </p>
 
         <p>
           <strong>Assumptions:</strong>
-          The purchase qualifies for immediate, full tax
-          relief, does not create a taxable benefit in kind,
-          and any VAT selected is fully recoverable.
-          Personal tax and dividend allowances are assumed
-          to have been used.
+          The business purchase qualifies for full,
+          immediate tax relief, any selected VAT is
+          fully recoverable, and no taxable benefit
+          in kind arises.
         </p>
 
         <p>
-          This calculator assumes a full 12-month company
-          accounting period, no associated companies and
-          no adjustments to augmented profits. Salary Income
-          Tax rates apply to England, Wales and Northern Ireland.
+          Personal tax and dividend allowances are
+          assumed to have been used. Selected personal
+          tax and National Insurance rates apply to
+          the entire additional income amount.
+        </p>
+
+        <p>
+          Corporation Tax calculations assume a full
+          12-month accounting period, no associated
+          companies and augmented profits equal to
+          taxable profits.
+        </p>
+
+        <p>
+          Salary Income Tax rates apply to England,
+          Wales and Northern Ireland.
         </p>
 
         <p class="disclaimer">
-          Results are illustrative and do not constitute tax
-          advice. Actual tax liabilities may differ depending
-          on individual circumstances, allowances, tax bands,
-          accounting treatment and eligibility for relief.
+          Results are illustrative and do not constitute
+          tax advice. Actual tax treatment depends on
+          your circumstances and the nature of the
+          purchase. Consult your accountant or tax
+          adviser where necessary.
         </p>
 
       </div>
 
-      <!-- Tax year -->
+      <!-- TAX YEAR -->
 
       <div class="section-card">
 
-        <div class="section-title">Tax Year</div>
+        <div class="section-title">
+          Tax Year
+        </div>
 
         <div class="field">
 
           <label for="taxYear">
-            Personal tax year
+            Personal Tax Year
           </label>
 
           <select id="taxYear">
@@ -601,15 +662,15 @@
           </select>
 
           <span class="info-inline">
-            Select the tax year in which you intend
-            to extract the money from your company.
+            Select the tax year in which you would
+            extract the money from your company.
           </span>
 
         </div>
 
       </div>
 
-      <!-- Purchase details -->
+      <!-- PURCHASE DETAILS -->
 
       <div class="section-card">
 
@@ -627,7 +688,9 @@
 
             <div class="inline-input">
 
-              <span class="currency-prefix">£</span>
+              <span class="currency-prefix">
+                £
+              </span>
 
               <input
                 id="price"
@@ -635,7 +698,7 @@
                 type="text"
                 inputmode="decimal"
                 autocomplete="off"
-                placeholder="e.g. 2,500"
+                placeholder="e.g. 2,000"
               />
 
             </div>
@@ -697,7 +760,7 @@
 
       </div>
 
-      <!-- Company tax details -->
+      <!-- COMPANY TAX DETAILS -->
 
       <div class="section-card">
 
@@ -705,41 +768,48 @@
           Company Tax Details
         </div>
 
-        <div class="grid">
+        <div class="field">
 
-          <div class="field">
+          <label for="corpProfitInput">
+            Annual Taxable Profits
+          </label>
 
-            <label for="corpProfit">
-              Annual Taxable Profits
-            </label>
+          <div class="inline-input">
 
-            <div class="slider-wrap">
-
-              <input
-                id="corpProfit"
-                type="range"
-                min="0"
-                max="500000"
-                step="1000"
-                value="50000"
-              />
-
-              <span
-                id="corpProfitValue"
-                class="slider-value"
-              >
-                £50,000
-              </span>
-
-            </div>
-
-            <span class="info-inline">
-              Estimated annual taxable profits before
-              making this purchase or extracting the
-              money required to fund it.
+            <span class="currency-prefix">
+              £
             </span>
 
+            <input
+              id="corpProfitInput"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              value="50,000"
+            />
+
           </div>
+
+          <input
+            id="corpProfit"
+            type="range"
+            min="0"
+            max="500000"
+            step="1000"
+            value="50000"
+            aria-label="Annual taxable profits slider"
+          />
+
+          <span class="info-inline">
+            Estimated annual taxable profits before
+            making this purchase or extracting the
+            money required to fund it. Enter an amount
+            manually or adjust the slider.
+          </span>
+
+        </div>
+
+        <div class="grid" style="margin-top:14px;">
 
           <div class="field">
 
@@ -775,29 +845,10 @@
             </div>
 
             <span class="info-inline">
-              The rate applying to the last pound of
-              existing taxable profit. Actual relief is
-              calculated across the relevant profit bands.
-            </span>
-
-          </div>
-
-          <div class="field">
-
-            <label>
-              Estimated Annual Corporation Tax
-            </label>
-
-            <div
-              class="rate-display"
-              id="annualCorpTax"
-            >
-              £9,500.00
-            </div>
-
-            <span class="info-inline">
-              Estimated Corporation Tax before
-              the purchase.
+              The rate applying to the last pound
+              of your existing taxable profit.
+              This helps determine the tax benefit
+              of an additional business expense.
             </span>
 
           </div>
@@ -806,7 +857,7 @@
 
       </div>
 
-      <!-- Personal tax details -->
+      <!-- PERSONAL TAX DETAILS -->
 
       <div class="section-card">
 
@@ -857,8 +908,9 @@
             <select id="personalTaxRate"></select>
 
             <span class="info-inline">
-              The marginal tax rate applicable to the
-              additional income used for this purchase.
+              Select the marginal tax rate applicable
+              to the additional income you would
+              need for this purchase.
             </span>
 
           </div>
@@ -889,8 +941,8 @@
             </select>
 
             <span class="info-inline">
-              Select the marginal NI rate applicable
-              to your additional salary.
+              Select the marginal National Insurance
+              rate applicable to your additional salary.
             </span>
 
           </div>
@@ -918,9 +970,7 @@
 
             <span class="info-inline">
               Select 0% only where no additional
-              employer NI is payable, for example
-              where eligible Employment Allowance
-              fully covers the liability.
+              employer National Insurance is payable.
             </span>
 
           </div>
@@ -929,7 +979,7 @@
 
       </div>
 
-      <!-- Results -->
+      <!-- RESULTS -->
 
       <div
         id="allResults"
@@ -937,7 +987,7 @@
         aria-live="polite"
       >
 
-        <!-- Headline savings -->
+        <!-- HEADLINE FINANCIAL BENEFIT -->
 
         <div
           id="resultsSummary"
@@ -948,7 +998,7 @@
             class="summary-label"
             id="summaryLabel"
           >
-            Company earnings saved
+            Overall Financial Benefit
           </div>
 
           <div
@@ -972,16 +1022,16 @@
 
         </div>
 
-        <!-- Comparison cards -->
+        <!-- BUSINESS VS PERSONAL -->
 
         <div class="results">
 
-          <!-- Business purchase -->
+          <!-- BUSINESS PURCHASE -->
 
           <div class="result-card">
 
             <div class="result-title">
-              Company Earnings Required – Business Purchase
+              Buying Through Your Business
             </div>
 
             <div
@@ -991,6 +1041,10 @@
               £0.00
             </div>
 
+            <div class="result-caption">
+              Effective cost to your company after tax
+            </div>
+
             <div
               class="result-sub"
               id="companyDetails"
@@ -998,12 +1052,12 @@
 
           </div>
 
-          <!-- Personal purchase -->
+          <!-- PERSONAL PURCHASE -->
 
           <div class="result-card">
 
             <div class="result-title">
-              Company Earnings Required – Personal Purchase
+              Buying Personally
             </div>
 
             <div
@@ -1011,6 +1065,13 @@
               id="personalTotal"
             >
               £0.00
+            </div>
+
+            <div
+              class="result-caption"
+              id="personalCaption"
+            >
+              Effective cost to your company after tax
             </div>
 
             <div
@@ -1022,34 +1083,61 @@
 
         </div>
 
-        <!-- After-tax comparison -->
+        <!-- FINANCIAL BENEFIT BREAKDOWN -->
 
-        <div class="after-tax-card">
+        <div class="benefit-card">
 
           <div class="result-title">
-            Impact on Company Funds After Tax
+            Where Your Savings Come From
           </div>
 
           <div
             class="result-sub"
-            id="afterTaxBreakdown"
+            id="benefitBreakdown"
           ></div>
 
           <div
-            class="after-tax-saving"
-            id="afterTaxSaving"
+            class="benefit-total"
+            id="benefitTotal"
+          >
+            £0.00
+          </div>
+
+          <div class="info-inline">
+            Total additional company funds preserved
+            after tax by purchasing through your business.
+          </div>
+
+        </div>
+
+        <!-- PRE-TAX COMPANY EARNINGS -->
+
+        <div class="comparison-card">
+
+          <div class="result-title">
+            Company Earnings Required Before Tax
+          </div>
+
+          <div
+            class="result-sub"
+            id="earningsBreakdown"
+          ></div>
+
+          <div
+            class="comparison-saving"
+            id="earningsSaving"
           >
             £0.00
           </div>
 
           <div
             class="info-inline"
-            id="afterTaxDescription"
+            id="earningsDescription"
           ></div>
 
         </div>
 
-        <!-- Warnings -->
+        <!-- WARNINGS -->
 
         <div
           id="warningText"
@@ -1058,18 +1146,23 @@
 
         <div class="disclaimer">
 
-          Estimates assume the business purchase qualifies
-          for full, immediate Corporation Tax relief and
-          does not create a taxable benefit in kind.
-          Personal tax rates are applied on a marginal
-          basis and do not account for crossing personal
-          tax bands.
+          Estimates assume the purchase qualifies
+          for full, immediate Corporation Tax relief,
+          any selected VAT is fully recoverable and
+          no taxable benefit in kind arises.
+
+          Personal tax and National Insurance rates
+          are applied on a marginal basis and do
+          not account for crossing personal tax bands.
+
+          Results are illustrative and do not
+          constitute tax advice.
 
         </div>
 
       </div>
 
-      <!-- Reset button -->
+      <!-- RESET -->
 
       <div class="reset-container">
 
@@ -1091,8 +1184,8 @@
     /*
       SMARTDIRECTOR
 
-      Business versus personal purchase
-      tax efficiency calculator.
+      UK limited company purchase
+      tax-efficiency calculator.
 
       All calculations are performed locally.
       No internet connection is required.
@@ -1108,33 +1201,22 @@
       "2025": {
 
         dividendRates: [
+
           {
             value: 0.0875,
             label: "8.75% (basic-rate dividends)"
           },
+
           {
             value: 0.3375,
             label: "33.75% (higher-rate dividends)"
           },
+
           {
             value: 0.3935,
             label: "39.35% (additional-rate dividends)"
           }
-        ],
 
-        salaryRates: [
-          {
-            value: 0.20,
-            label: "20% (basic-rate salary)"
-          },
-          {
-            value: 0.40,
-            label: "40% (higher-rate salary)"
-          },
-          {
-            value: 0.45,
-            label: "45% (additional-rate salary)"
-          }
         ]
 
       },
@@ -1142,38 +1224,47 @@
       "2026": {
 
         dividendRates: [
+
           {
             value: 0.1075,
             label: "10.75% (basic-rate dividends)"
           },
+
           {
             value: 0.3575,
             label: "35.75% (higher-rate dividends)"
           },
+
           {
             value: 0.3935,
             label: "39.35% (additional-rate dividends)"
           }
-        ],
 
-        salaryRates: [
-          {
-            value: 0.20,
-            label: "20% (basic-rate salary)"
-          },
-          {
-            value: 0.40,
-            label: "40% (higher-rate salary)"
-          },
-          {
-            value: 0.45,
-            label: "45% (additional-rate salary)"
-          }
         ]
 
       }
 
     };
+
+
+    const SALARY_RATES = [
+
+      {
+        value: 0.20,
+        label: "20% (basic-rate salary)"
+      },
+
+      {
+        value: 0.40,
+        label: "40% (higher-rate salary)"
+      },
+
+      {
+        value: 0.45,
+        label: "45% (additional-rate salary)"
+      }
+
+    ];
 
 
     const CT_LOWER_PROFIT = 50000;
@@ -1186,8 +1277,12 @@
 
     const CT_MARGINAL_FRACTION = 3 / 200;
 
+    const MAX_AMOUNT = 100000000;
+
 
     let extractionType = "dividend";
+
+    let annualProfit = 50000;
 
 
     /* ==========================================
@@ -1208,25 +1303,41 @@
     function formatMoney(value) {
 
       if (!Number.isFinite(value)) {
+
         return "£–";
+
+      }
+
+      if (Math.abs(value) < 0.005) {
+
+        value = 0;
+
       }
 
       return value.toLocaleString("en-GB", {
+
         style: "currency",
+
         currency: "GBP",
+
         minimumFractionDigits: 2,
+
         maximumFractionDigits: 2
+
       });
 
     }
 
 
-    function formatWholeMoney(value) {
+    function formatNumber(value) {
 
       return value.toLocaleString("en-GB", {
-        style: "currency",
-        currency: "GBP",
-        maximumFractionDigits: 0
+
+        minimumFractionDigits:
+          Number.isInteger(value) ? 0 : 2,
+
+        maximumFractionDigits: 2
+
       });
 
     }
@@ -1235,7 +1346,9 @@
     function formatPercent(value, decimals = 1) {
 
       if (!Number.isFinite(value)) {
+
         return "–%";
+
       }
 
       return (value * 100).toFixed(decimals) + "%";
@@ -1243,23 +1356,67 @@
     }
 
 
-    function getPriceNumeric() {
+    function parseMoney(value) {
 
-      const raw = el("price").value.trim();
-
-      const cleaned = raw.replace(/,/g, "");
+      const cleaned = String(value)
+        .trim()
+        .replace(/,/g, "");
 
       if (!/^\d*\.?\d*$/.test(cleaned)) {
+
         return 0;
+
       }
 
       const number = Number(cleaned);
 
-      if (!Number.isFinite(number) || number <= 0) {
+      if (!Number.isFinite(number)) {
+
         return 0;
+
       }
 
-      return Math.min(number, 100000000);
+      return Math.min(
+        Math.max(number, 0),
+        MAX_AMOUNT
+      );
+
+    }
+
+
+    function cleanMoneyInput(value) {
+
+      let cleaned = String(value)
+        .replace(/[^\d.,]/g, "");
+
+      const parts = cleaned.split(".");
+
+      if (parts.length > 2) {
+
+        cleaned =
+          parts[0] + "." + parts.slice(1).join("");
+
+      }
+
+      if (cleaned.includes(".")) {
+
+        const decimalParts = cleaned.split(".");
+
+        cleaned =
+          decimalParts[0] +
+          "." +
+          decimalParts[1].slice(0, 2);
+
+      }
+
+      return cleaned;
+
+    }
+
+
+    function getPriceNumeric() {
+
+      return parseMoney(el("price").value);
 
     }
 
@@ -1268,21 +1425,9 @@
 
       const price = getPriceNumeric();
 
-      if (price <= 0) {
+      el("price").value =
 
-        el("price").value = "";
-        return;
-
-      }
-
-      el("price").value = price.toLocaleString("en-GB", {
-
-        minimumFractionDigits:
-          Number.isInteger(price) ? 0 : 2,
-
-        maximumFractionDigits: 2
-
-      });
+        price > 0 ? formatNumber(price) : "";
 
     }
 
@@ -1292,12 +1437,13 @@
     ========================================== */
 
     /*
-      Assumptions:
+      Standard Corporation Tax calculation.
+
+      Assumes:
 
       - Full 12-month accounting period
       - No associated companies
       - Augmented profits equal taxable profits
-      - Standard Corporation Tax rules
     */
 
     function corporationTax(profit) {
@@ -1331,7 +1477,9 @@
     function effectiveCorpRateFromProfit(profit) {
 
       if (profit <= 0) {
+
         return 0;
+
       }
 
       return corporationTax(profit) / profit;
@@ -1340,6 +1488,12 @@
 
 
     function marginalCorpRateFromProfit(profit) {
+
+      if (profit <= 0) {
+
+        return 0;
+
+      }
 
       if (profit <= CT_LOWER_PROFIT) {
 
@@ -1361,13 +1515,13 @@
 
     function corporationTaxRelief(profit, expense) {
 
-      const originalTax = corporationTax(profit);
-
-      const revisedProfit =
-        Math.max(0, profit - expense);
+      const originalTax =
+        corporationTax(profit);
 
       const revisedTax =
-        corporationTax(revisedProfit);
+        corporationTax(
+          Math.max(0, profit - expense)
+        );
 
       return Math.max(
         0,
@@ -1378,17 +1532,16 @@
 
 
     /*
-      Calculate the amount of pre-tax profit that
-      must be allocated to generate a specified
-      amount of post-tax distributable funds.
+      Calculate the pre-tax company earnings
+      attributable to a required gross dividend.
 
-      Uses the actual Corporation Tax difference
-      rather than a single average tax rate.
+      Accounts for Corporation Tax thresholds
+      and marginal relief.
     */
 
     function grossUpForCorporationTax(
       netRequired,
-      annualProfit
+      profit
     ) {
 
       if (netRequired <= 0) {
@@ -1397,15 +1550,15 @@
 
       }
 
-      /*
-        If the required amount cannot be funded
-        from existing annual profits, calculate
-        the additional earnings needed above
-        that profit level.
-      */
-
       const availablePostTaxProfit =
-        annualProfit - corporationTax(annualProfit);
+        profit - corporationTax(profit);
+
+
+      /*
+        Additional earnings are required if
+        existing annual profits cannot support
+        the required dividend.
+      */
 
       if (netRequired > availablePostTaxProfit) {
 
@@ -1422,10 +1575,11 @@
           const mid = (low + high) / 2;
 
           const extraTax =
-            corporationTax(annualProfit + mid) -
-            corporationTax(annualProfit);
+            corporationTax(profit + mid) -
+            corporationTax(profit);
 
-          const extraNet = mid - extraTax;
+          const extraNet =
+            mid - extraTax;
 
           if (extraNet < remainingNet) {
 
@@ -1439,29 +1593,30 @@
 
         }
 
-        return annualProfit + (low + high) / 2;
+        return profit + (low + high) / 2;
 
       }
 
 
       /*
-        Allocate existing pre-tax profits to
-        fund the dividend.
+        Allocate existing annual profits
+        to fund the required dividend.
       */
 
       let low = 0;
 
-      let high = annualProfit;
+      let high = profit;
 
       for (let i = 0; i < 80; i++) {
 
         const mid = (low + high) / 2;
 
-        const taxAllocated =
-          corporationTax(annualProfit) -
-          corporationTax(annualProfit - mid);
+        const allocatedTax =
+          corporationTax(profit) -
+          corporationTax(profit - mid);
 
-        const netAvailable = mid - taxAllocated;
+        const netAvailable =
+          mid - allocatedTax;
 
         if (netAvailable < netRequired) {
 
@@ -1486,26 +1641,19 @@
 
     function updateCompanyTaxDisplay() {
 
-      const profit =
-        Number(el("corpProfit").value) || 0;
-
-      el("corpProfitValue").textContent =
-        formatWholeMoney(profit);
-
       el("effectiveCorpRate").textContent =
+
         formatPercent(
-          effectiveCorpRateFromProfit(profit),
+          effectiveCorpRateFromProfit(annualProfit),
           2
         );
 
       el("marginalCorpRate").textContent =
+
         formatPercent(
-          marginalCorpRateFromProfit(profit),
+          marginalCorpRateFromProfit(annualProfit),
           2
         );
-
-      el("annualCorpTax").textContent =
-        formatMoney(corporationTax(profit));
 
     }
 
@@ -1520,17 +1668,19 @@
 
       const select = el("personalTaxRate");
 
-      const previousIndex = select.selectedIndex;
+      const previousIndex =
+        select.selectedIndex;
 
-      const taxYear = el("taxYear").value;
+      const taxYear =
+        el("taxYear").value;
 
-      const configuration = TAX_YEARS[taxYear];
+      const rates =
 
-      const rates = extractionType === "dividend"
+        extractionType === "dividend"
 
-        ? configuration.dividendRates
+          ? TAX_YEARS[taxYear].dividendRates
 
-        : configuration.salaryRates;
+          : SALARY_RATES;
 
       select.innerHTML = "";
 
@@ -1548,16 +1698,22 @@
       });
 
       if (
+
         preserveSelection &&
+
         previousIndex >= 0 &&
+
         previousIndex < rates.length
+
       ) {
 
-        select.selectedIndex = previousIndex;
+        select.selectedIndex =
+          previousIndex;
 
       } else {
 
         select.selectedIndex =
+
           extractionType === "dividend" ? 1 : 0;
 
       }
@@ -1576,7 +1732,10 @@
         const active =
           button.dataset.value === type;
 
-        button.classList.toggle("active", active);
+        button.classList.toggle(
+          "active",
+          active
+        );
 
         button.setAttribute(
           "aria-pressed",
@@ -1585,16 +1744,23 @@
 
       });
 
-      const salarySelected = type === "salary";
+      const salarySelected =
+        type === "salary";
 
       el("employeeNiField").classList.toggle(
+
         "hidden",
+
         !salarySelected
+
       );
 
       el("employerNiField").classList.toggle(
+
         "hidden",
+
         !salarySelected
+
       );
 
       populatePersonalTaxRates();
@@ -1605,7 +1771,7 @@
 
 
     /* ==========================================
-       BREAKDOWN DISPLAY
+       BREAKDOWN ROW
     ========================================== */
 
     function breakdownRow(
@@ -1616,11 +1782,15 @@
     ) {
 
       const rowClass = total
+
         ? "breakdown-row breakdown-total"
+
         : "breakdown-row";
 
       const valueClass = benefit
+
         ? 'class="tax-benefit"'
+
         : "";
 
       return `
@@ -1658,10 +1828,8 @@
 
       /* Read user inputs */
 
-      const annualProfit =
-        Number(el("corpProfit").value) || 0;
-
-      const vatOn = el("vatOn").checked;
+      const vatOn =
+        el("vatOn").checked;
 
       const vatRate =
         Number(el("vatRate").value) || 0;
@@ -1670,6 +1838,7 @@
         Number(el("personalTaxRate").value) || 0;
 
       const employeeNiRate =
+
         extractionType === "salary"
 
           ? Number(el("employeeNiRate").value) || 0
@@ -1677,6 +1846,7 @@
           : 0;
 
       const employerNiRate =
+
         extractionType === "salary"
 
           ? Number(el("employerNiRate").value) || 0
@@ -1696,38 +1866,43 @@
 
         : price;
 
-      const vatReclaimed = price - netPrice;
+      const vatRecovered =
+        price - netPrice;
 
-      const companyCost = netPrice;
+      const businessPreTaxCost =
+        netPrice;
 
-      const businessTaxRelief =
+      const businessTaxSaved =
         corporationTaxRelief(
+
           annualProfit,
-          companyCost
+
+          businessPreTaxCost
+
         );
 
-      const effectiveCompanyCost =
-        companyCost - businessTaxRelief;
+      const businessAfterTaxCost =
+
+        businessPreTaxCost - businessTaxSaved;
 
 
       /* ========================================
          PERSONAL PURCHASE
       ======================================== */
 
-      let personalCost = 0;
+      let personalPreTaxCost = 0;
 
       let personalAfterTaxCost = 0;
 
       let personalBreakdown = "";
 
+      let benefitBreakdown = "";
+
 
       if (extractionType === "dividend") {
 
-        /*
-          Calculate the gross dividend required
-          to provide the personal purchase price
-          after dividend tax.
-        */
+
+        /* Gross dividend required */
 
         const grossDividend =
           price / (1 - personalTaxRate);
@@ -1736,22 +1911,34 @@
           grossDividend - price;
 
 
-        /*
-          Calculate the pre-tax company earnings
-          required to fund the gross dividend.
-        */
+        /* Pre-tax earnings required */
 
-        personalCost =
+        personalPreTaxCost =
           grossUpForCorporationTax(
+
             grossDividend,
+
             annualProfit
+
           );
 
         const allocatedCorpTax =
-          personalCost - grossDividend;
 
-        personalAfterTaxCost = grossDividend;
+          personalPreTaxCost - grossDividend;
 
+
+        /*
+          Dividends are paid from post-tax profits.
+
+          The gross dividend therefore represents
+          the reduction in retained company funds.
+        */
+
+        personalAfterTaxCost =
+          grossDividend;
+
+
+        /* Personal purchase breakdown */
 
         personalBreakdown =
 
@@ -1766,11 +1953,6 @@
           ) +
 
           breakdownRow(
-            "Corporation Tax",
-            allocatedCorpTax
-          ) +
-
-          breakdownRow(
             "Gross dividend required",
             grossDividend,
             false,
@@ -1778,26 +1960,95 @@
           );
 
 
+        /* Overall benefit breakdown */
+
+        benefitBreakdown =
+
+          breakdownRow(
+            "VAT recovered",
+            vatRecovered,
+            true
+          ) +
+
+          breakdownRow(
+            "Corporation Tax saved",
+            businessTaxSaved,
+            true
+          ) +
+
+          breakdownRow(
+            "Dividend tax avoided",
+            dividendTax,
+            true
+          );
+
+
+        el("personalCaption").textContent =
+
+          "Company funds needed to pay the dividend";
+
+
         if (
+
           grossDividend >
+
           annualProfit - corporationTax(annualProfit)
+
         ) {
 
           warnings.push(
+
             "The required dividend exceeds the estimated " +
+
             "post-tax profit for the year. Additional " +
+
             "earnings or existing distributable reserves " +
-            "may be required."
+
+            "may be required. Dividends must be supported " +
+
+            "by sufficient distributable profits."
+
           );
 
         }
 
+
+        /* Pre-tax earnings comparison */
+
+        el("earningsBreakdown").innerHTML =
+
+          breakdownRow(
+            "Business purchase",
+            businessPreTaxCost
+          ) +
+
+          breakdownRow(
+            "Personal purchase",
+            personalPreTaxCost
+          ) +
+
+          breakdownRow(
+            "Corporation Tax attributable to personal purchase",
+            allocatedCorpTax
+          );
+
+
       } else {
 
-        /* Salary-funded personal purchase */
+
+        /* Salary-funded purchase */
 
         const netSalaryRate =
+
           1 - personalTaxRate - employeeNiRate;
+
+        if (netSalaryRate <= 0) {
+
+          el("allResults").classList.add("hidden");
+
+          return;
+
+        }
 
         const grossSalary =
           price / netSalaryRate;
@@ -1811,24 +2062,32 @@
         const employerNI =
           grossSalary * employerNiRate;
 
-        personalCost =
+
+        personalPreTaxCost =
+
           grossSalary + employerNI;
 
 
         /*
           Salary and employer NI are assumed
-          to be Corporation Tax deductible.
+          to be deductible for Corporation Tax.
         */
 
-        const salaryCorpTaxRelief =
+        const salaryTaxSaved =
           corporationTaxRelief(
+
             annualProfit,
-            personalCost
+
+            personalPreTaxCost
+
           );
 
         personalAfterTaxCost =
-          personalCost - salaryCorpTaxRelief;
 
+          personalPreTaxCost - salaryTaxSaved;
+
+
+        /* Personal purchase breakdown */
 
         personalBreakdown =
 
@@ -1853,25 +2112,100 @@
           ) +
 
           breakdownRow(
-            "Gross salary required",
-            grossSalary,
+            "Total payroll cost",
+            personalPreTaxCost,
             false,
             true
           ) +
 
           breakdownRow(
-            "Corporation Tax relief",
-            -salaryCorpTaxRelief,
+            "Corporation Tax saved on payroll",
+            -salaryTaxSaved,
+            true
+          ) +
+
+          breakdownRow(
+            "Effective after-tax cost",
+            personalAfterTaxCost,
+            false,
             true
           );
 
 
-        if (personalCost > annualProfit) {
+        /*
+          Account for the Corporation Tax relief
+          available on both purchase options.
+
+          Salary-related tax relief must not be
+          counted as a business purchase saving.
+        */
+
+        const netCorporationTaxBenefit =
+
+          businessTaxSaved - salaryTaxSaved;
+
+
+        benefitBreakdown =
+
+          breakdownRow(
+            "VAT recovered",
+            vatRecovered,
+            true
+          ) +
+
+          breakdownRow(
+            "Income Tax avoided",
+            incomeTax,
+            true
+          ) +
+
+          breakdownRow(
+            "Employee NI avoided",
+            employeeNI,
+            true
+          ) +
+
+          breakdownRow(
+            "Employer NI avoided",
+            employerNI,
+            true
+          ) +
+
+          breakdownRow(
+            "Difference in Corporation Tax relief",
+            netCorporationTaxBenefit,
+            netCorporationTaxBenefit >= 0
+          );
+
+
+        el("personalCaption").textContent =
+
+          "Effective payroll cost to your company after tax";
+
+
+        el("earningsBreakdown").innerHTML =
+
+          breakdownRow(
+            "Business purchase",
+            businessPreTaxCost
+          ) +
+
+          breakdownRow(
+            "Personal purchase",
+            personalPreTaxCost
+          );
+
+
+        if (personalPreTaxCost > annualProfit) {
 
           warnings.push(
-            "The salary and employer NI cost exceeds " +
-            "the estimated annual taxable profit. " +
-            "Additional funding may be required."
+
+            "The salary and employer National Insurance " +
+
+            "cost exceeds the estimated annual taxable " +
+
+            "profit. Additional funding may be required."
+
           );
 
         }
@@ -1880,84 +2214,149 @@
 
 
       /* ========================================
-         SAVINGS
+         FINANCIAL BENEFIT
       ======================================== */
 
-      const saving =
-        personalCost - companyCost;
+      const overallBenefit =
 
-      const savingPercent = personalCost > 0
+        personalAfterTaxCost - businessAfterTaxCost;
 
-        ? saving / personalCost
 
-        : 0;
+      const overallSavingPercent =
 
-      const afterTaxSaving =
-        personalAfterTaxCost -
-        effectiveCompanyCost;
+        personalAfterTaxCost > 0
+
+          ? overallBenefit / personalAfterTaxCost
+
+          : 0;
+
+
+      const preTaxEarningsSaved =
+
+        personalPreTaxCost - businessPreTaxCost;
+
+
+      const preTaxSavingPercent =
+
+        personalPreTaxCost > 0
+
+          ? preTaxEarningsSaved / personalPreTaxCost
+
+          : 0;
 
 
       /* ========================================
          HEADLINE RESULTS
       ======================================== */
 
-      el("resultsSummary").classList.toggle(
+      const summary =
+        el("resultsSummary");
+
+      summary.classList.remove(
         "negative",
-        saving < 0
+        "neutral"
       );
 
-      if (saving >= 0) {
+
+      if (overallBenefit > 0.005) {
 
         el("summaryLabel").textContent =
-          "Company earnings saved";
+
+          "Overall Financial Benefit";
 
         el("savingAmount").textContent =
-          formatMoney(saving);
+
+          formatMoney(overallBenefit);
 
         el("savingPercentage").textContent =
-          formatPercent(savingPercent) + " saving";
+
+          formatPercent(overallSavingPercent) +
+
+          " saving";
 
         el("summaryDescription").textContent =
 
-          "Buying through your limited company requires " +
+          "Buying through your limited company rather " +
 
-          formatMoney(saving) +
-
-          " less in pre-tax company earnings than " +
-
-          "buying the same item personally using " +
+          "than paying personally using " +
 
           (extractionType === "dividend"
 
-            ? "dividends."
+            ? "dividends"
 
-            : "salary.");
+            : "salary") +
+
+          " preserves an estimated " +
+
+          formatMoney(overallBenefit) +
+
+          " in company funds after tax.";
+
+
+      } else if (overallBenefit < -0.005) {
+
+        summary.classList.add("negative");
+
+        el("summaryLabel").textContent =
+
+          "Additional Financial Cost";
+
+        el("savingAmount").textContent =
+
+          formatMoney(Math.abs(overallBenefit));
+
+        el("savingPercentage").textContent =
+
+          formatPercent(
+            Math.abs(overallSavingPercent)
+          ) +
+
+          " additional cost";
+
+        el("summaryDescription").textContent =
+
+          "Under the selected assumptions, purchasing " +
+
+          "through your company has a greater after-tax " +
+
+          "financial cost than purchasing personally.";
+
 
       } else {
 
+        summary.classList.add("neutral");
+
         el("summaryLabel").textContent =
-          "Additional company earnings required";
+
+          "Overall Financial Benefit";
 
         el("savingAmount").textContent =
-          formatMoney(Math.abs(saving));
+
+          "£0.00";
 
         el("savingPercentage").textContent =
-          formatPercent(Math.abs(savingPercent)) +
-          " difference";
+
+          "0.0% saving";
 
         el("summaryDescription").textContent =
-          "Under the selected assumptions, buying " +
-          "personally requires less company earnings.";
+
+          "There is no material financial difference " +
+
+          "between the two purchase options under " +
+
+          "the selected assumptions.";
 
       }
 
 
       /* ========================================
-         BUSINESS PURCHASE DISPLAY
+         BUSINESS PURCHASE RESULTS
       ======================================== */
 
       el("companyCost").textContent =
-        formatMoney(companyCost);
+
+        formatMoney(businessAfterTaxCost);
+
 
       el("companyDetails").innerHTML =
 
@@ -1968,73 +2367,98 @@
 
         breakdownRow(
           "VAT recovered",
-          -vatReclaimed,
+          -vatRecovered,
           true
         ) +
 
         breakdownRow(
-          "Corporation Tax relief",
-          -businessTaxRelief,
+          "Corporation Tax saved",
+          -businessTaxSaved,
           true
         ) +
 
         breakdownRow(
           "Effective after-tax cost",
-          effectiveCompanyCost,
+          businessAfterTaxCost,
           false,
           true
         );
 
 
       /* ========================================
-         PERSONAL PURCHASE DISPLAY
+         PERSONAL PURCHASE RESULTS
       ======================================== */
 
       el("personalTotal").textContent =
-        formatMoney(personalCost);
+
+        formatMoney(personalAfterTaxCost);
+
 
       el("personalBreakdown").innerHTML =
+
         personalBreakdown;
 
 
       /* ========================================
-         AFTER-TAX COMPANY FUNDS
+         BENEFIT BREAKDOWN
       ======================================== */
 
-      el("afterTaxBreakdown").innerHTML =
+      el("benefitBreakdown").innerHTML =
 
-        breakdownRow(
-          "Business purchase",
-          effectiveCompanyCost
-        ) +
+        benefitBreakdown;
 
-        breakdownRow(
-          "Personal purchase",
-          personalAfterTaxCost
-        );
 
-      el("afterTaxSaving").textContent =
-        formatMoney(Math.abs(afterTaxSaving));
+      el("benefitTotal").textContent =
 
-      el("afterTaxSaving").style.color =
+        formatMoney(overallBenefit);
 
-        afterTaxSaving >= 0
+
+      el("benefitTotal").style.color =
+
+        overallBenefit >= 0
 
           ? "#15803d"
 
           : "#b3261e";
 
-      if (afterTaxSaving >= 0) {
 
-        el("afterTaxDescription").textContent =
-          "Estimated additional company funds preserved " +
-          "after tax by purchasing through the business.";
+      /* ========================================
+         PRE-TAX EARNINGS COMPARISON
+      ======================================== */
+
+      el("earningsSaving").textContent =
+
+        formatMoney(Math.abs(preTaxEarningsSaved));
+
+
+      el("earningsSaving").style.color =
+
+        preTaxEarningsSaved >= 0
+
+          ? "#15803d"
+
+          : "#b3261e";
+
+
+      if (preTaxEarningsSaved >= 0) {
+
+        el("earningsDescription").textContent =
+
+          "Estimated reduction in pre-tax company " +
+
+          "earnings required to fund the purchase (" +
+
+          formatPercent(preTaxSavingPercent) +
+
+          " saving).";
 
       } else {
 
-        el("afterTaxDescription").textContent =
-          "Estimated additional after-tax company cost " +
-          "of purchasing through the business.";
+        el("earningsDescription").textContent =
+
+          "Estimated additional pre-tax company " +
+
+          "earnings required to fund the business purchase.";
 
       }
 
@@ -2043,32 +2467,46 @@
          WARNINGS
       ======================================== */
 
-      if (companyCost > annualProfit) {
+      if (businessPreTaxCost > annualProfit) {
 
         warnings.push(
+
           "The business purchase exceeds the estimated " +
-          "annual taxable profit. Corporation Tax relief " +
-          "is limited to the current year's estimated " +
+
+          "annual taxable profit. Corporation Tax savings " +
+
+          "are limited to the current year's estimated " +
+
           "tax liability. Potential loss relief in other " +
+
           "accounting periods is not included."
+
         );
 
       }
+
 
       if (price >= 10000) {
 
         warnings.push(
+
           "For larger purchases, check whether the " +
-          "selected personal tax and NI rates apply " +
-          "to the entire amount. Crossing tax bands " +
-          "may change the result."
+
+          "selected personal tax and National Insurance " +
+
+          "rates apply to the entire amount. Crossing " +
+
+          "tax bands may change the result."
+
         );
 
       }
 
+
       if (warnings.length > 0) {
 
         el("warningText").textContent =
+
           warnings.join(" ");
 
         el("warningText").classList.remove("hidden");
@@ -2094,7 +2532,11 @@
 
       el("taxYear").value = "2026";
 
+      annualProfit = 50000;
+
       el("corpProfit").value = "50000";
+
+      el("corpProfitInput").value = "50,000";
 
       el("vatOn").checked = true;
 
@@ -2106,9 +2548,16 @@
 
       el("employerNiRate").value = "0.15";
 
-      updateExtractionType("dividend");
+      el("learnMorePanel").classList.add("hidden");
 
-      updateCompanyTaxDisplay();
+      el("learnMoreToggle").textContent = "Learn more";
+
+      el("learnMoreToggle").setAttribute(
+        "aria-expanded",
+        "false"
+      );
+
+      updateExtractionType("dividend");
 
       calculate();
 
@@ -2144,6 +2593,7 @@
     el("vatOn").addEventListener("change", () => {
 
       el("vatRate").disabled =
+
         !el("vatOn").checked;
 
       calculate();
@@ -2166,27 +2616,65 @@
     });
 
 
-    el("corpProfit").addEventListener(
+    /* Annual profit slider */
+
+    el("corpProfit").addEventListener("input", () => {
+
+      annualProfit =
+        Number(el("corpProfit").value) || 0;
+
+      el("corpProfitInput").value =
+
+        formatNumber(annualProfit);
+
+      calculate();
+
+    });
+
+
+    /* Manually entered annual profits */
+
+    el("corpProfitInput").addEventListener(
       "input",
-      calculate
+      event => {
+
+        event.target.value =
+          cleanMoneyInput(event.target.value);
+
+        annualProfit =
+          parseMoney(event.target.value);
+
+        el("corpProfit").value =
+
+          Math.min(annualProfit, 500000);
+
+        calculate();
+
+      }
     );
 
 
-    el("price").addEventListener("input", event => {
+    el("corpProfitInput").addEventListener(
+      "blur",
+      () => {
 
-      let cleaned =
-        event.target.value.replace(/[^\d.,]/g, "");
+        el("corpProfitInput").value =
 
-      const parts = cleaned.split(".");
+          formatNumber(annualProfit);
 
-      if (parts.length > 2) {
-
-        cleaned =
-          parts[0] + "." + parts.slice(1).join("");
+        calculate();
 
       }
+    );
 
-      event.target.value = cleaned;
+
+    /* Item price */
+
+    el("price").addEventListener("input", event => {
+
+      event.target.value =
+
+        cleanMoneyInput(event.target.value);
 
       calculate();
 
@@ -2202,38 +2690,51 @@
     });
 
 
+    /* Reset button */
+
     el("resetBtn").addEventListener("click", () => {
 
       setDefaults();
 
       window.scrollTo({
+
         top: 0,
+
         behavior: "auto"
+
       });
 
     });
 
 
+    /* Learn more */
+
     el("learnMoreToggle").addEventListener(
       "click",
       () => {
 
-        const panel = el("learnMorePanel");
+        const panel =
+          el("learnMorePanel");
 
-        const visible =
-          panel.style.display === "block";
+        const currentlyHidden =
+          panel.classList.contains("hidden");
 
-        panel.style.display =
-
-          visible ? "none" : "block";
+        panel.classList.toggle("hidden");
 
         el("learnMoreToggle").textContent =
 
-          visible ? "Learn more" : "Hide info";
+          currentlyHidden
+
+            ? "Hide info"
+
+            : "Learn more";
 
         el("learnMoreToggle").setAttribute(
+
           "aria-expanded",
-          String(!visible)
+
+          String(currentlyHidden)
+
         );
 
       }
