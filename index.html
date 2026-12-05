@@ -1,22 +1,30 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8" />
   <title>SmartDirector©</title>
+
   <meta
     name="viewport"
-    content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
   />
+
   <style>
     :root {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
       line-height: 1.4;
       color: #0a0a0a;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    * {
+      box-sizing: border-box;
     }
 
     html,
     body {
-      height: 100%;
+      min-height: 100%;
     }
 
     body {
@@ -40,35 +48,19 @@
       box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
     }
 
-    /* Header row with centred title and right-aligned Learn more */
     .header-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 0.6rem;
+      margin-bottom: 14px;
     }
 
     h1 {
       font-size: 1.7rem;
-      margin-top: 0;
-      margin-bottom: 0;
+      margin: 0;
       flex: 1;
       text-align: center;
-    }
-
-    /* Make title fit on smaller screens */
-    @media (max-width: 480px) {
-      h1 {
-        font-size: 1.25rem;
-      }
-    }
-
-    .subtitle {
-      margin-top: 0;
-      margin-bottom: 0.6rem;
-      color: #596172;
-      font-size: 0.95rem;
     }
 
     .learn-more-toggle {
@@ -76,131 +68,94 @@
       border: 1px solid #d0d5dd;
       background: #f9fafb;
       font-size: 0.8rem;
-      padding: 4px 10px;
+      padding: 7px 12px;
       cursor: pointer;
       white-space: nowrap;
-    }
-
-    .learn-more-toggle:hover {
-      background: #eef2f7;
+      color: #374151;
     }
 
     .learn-more-panel {
       display: none;
-      margin-bottom: 1rem;
-      padding: 10px 12px;
+      margin-bottom: 16px;
+      padding: 14px;
       border-radius: 12px;
       background: #f3f4f6;
-      font-size: 0.8rem;
+      font-size: 0.85rem;
       color: #4b5563;
     }
 
-    .controls-header {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 0.75rem;
+    .learn-more-panel p {
+      margin: 0 0 10px;
     }
 
-    .muted {
-      font-size: 0.8rem;
-      color: #8b94a7;
-    }
-
-    .reset-btn {
-      padding: 4px 12px;
-      border-radius: 999px;
-      border: 1px solid #d0d5dd;
-      background: #f9fafb;
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-
-    .reset-btn:hover {
-      background: #eef2f7;
-    }
-
-    /* Floating reset button */
-    .floating-reset {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      background: #15803d;
-      color: #ffffff;
-      padding: 14px 18px;
-      border-radius: 999px;
-      border: none;
-      font-size: 0.9rem;
-      font-weight: 600;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
-      cursor: pointer;
-      z-index: 9999;
-      transition: opacity 0.2s, transform 0.2s;
-    }
-
-    .floating-reset:hover {
-      background: #0f5f2b;
-      transform: translateY(-1px);
-    }
-
-    .floating-reset:active {
-      transform: translateY(1px);
+    .learn-more-panel p:last-child {
+      margin-bottom: 0;
     }
 
     .section-card {
       background: #f9fafb;
       border-radius: 16px;
-      padding: 14px 14px 12px;
+      padding: 14px;
       margin-bottom: 12px;
       border: 1px solid #e1e6ee;
     }
 
     .section-title {
       font-size: 0.95rem;
-      font-weight: 600;
-      margin-bottom: 8px;
+      font-weight: 700;
+      margin-bottom: 12px;
       color: #111827;
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns:
+        repeat(auto-fit, minmax(min(220px, 100%), 1fr));
       gap: 12px 16px;
     }
 
     .field {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 6px;
       font-size: 0.9rem;
+      min-width: 0;
     }
 
     label {
       font-weight: 600;
-      color: #333;
+      color: #333333;
     }
 
     input[type="number"],
+    input[type="text"],
     select {
-      padding: 9px 11px;
+      width: 100%;
+      min-width: 0;
+      padding: 10px 11px;
       border-radius: 10px;
       border: 1px solid #ccd0d5;
-      font-size: 0.95rem;
+      font-family: inherit;
+      font-size: 16px;
       outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
       background: #ffffff;
+      color: #111827;
     }
 
-    input[type="number"]:focus,
+    input:focus,
     select:focus {
       border-color: #17803b;
       box-shadow: 0 0 0 2px rgba(23, 128, 59, 0.15);
     }
 
+    select:disabled {
+      opacity: 0.5;
+    }
+
     .info-inline {
       font-size: 0.8rem;
       color: #6b7280;
+      line-height: 1.45;
     }
 
     .inline-input {
@@ -209,37 +164,21 @@
       gap: 8px;
     }
 
-    .inline-input span {
-      font-size: 0.9rem;
-      color: #4b5563;
-      white-space: nowrap;
-    }
-
     .currency-prefix {
-      padding: 7px 10px;
+      padding: 10px 12px;
       border-radius: 10px;
       background: #e5e7eb;
       border: 1px solid #ccd0d5;
+      color: #374151;
     }
 
-    .inline-input input.price-input {
-      flex: 1 1 0;
-      border-radius: 10px;
-      border: 1px solid #ccd0d5;
-      padding: 9px 11px;
-      font-size: 0.95rem;
-      outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
-      background: #ffffff;
-    }
-
-    .inline-input input.price-input:focus {
-      border-color: #17803b;
-      box-shadow: 0 0 0 2px rgba(23, 128, 59, 0.15);
+    .price-input {
+      flex: 1;
     }
 
     input[type="range"] {
       width: 100%;
+      min-width: 0;
       cursor: pointer;
       accent-color: #15803d;
     }
@@ -251,7 +190,7 @@
     }
 
     .slider-value {
-      min-width: 90px;
+      min-width: 85px;
       font-weight: 600;
       color: #111827;
       text-align: right;
@@ -260,37 +199,38 @@
     .switch-row {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       margin-bottom: 6px;
     }
 
     .switch-label {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: #6b7280;
+      font-weight: 400;
     }
 
-    /* Clean iOS-style VAT toggle */
     .switch {
       position: relative;
       display: inline-block;
-      width: 60px;
-      height: 22px;
+      width: 44px;
+      height: 26px;
+      flex: 0 0 44px;
     }
 
     .switch input {
+      position: absolute;
       opacity: 0;
-      width: 0;
-      height: 0;
+      width: 100%;
+      height: 100%;
       margin: 0;
+      cursor: pointer;
+      z-index: 1;
     }
 
     .slider {
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background-color: #e5e7eb;
+      inset: 0;
+      background-color: #d1d5db;
       border-radius: 999px;
       cursor: pointer;
       transition: background-color 0.2s ease;
@@ -299,8 +239,8 @@
     .slider:before {
       content: "";
       position: absolute;
-      height: 18px;
-      width: 18px;
+      height: 22px;
+      width: 22px;
       left: 2px;
       top: 2px;
       border-radius: 50%;
@@ -317,25 +257,28 @@
       transform: translateX(18px);
     }
 
+    .switch input:focus-visible + .slider {
+      outline: 2px solid #15803d;
+      outline-offset: 3px;
+    }
+
     .segmented {
       display: flex;
       width: 100%;
-      padding: 2px;
+      padding: 3px;
       border-radius: 999px;
       background: #e5e7eb;
-      margin-top: 4px;
     }
 
     .segmented button {
-      flex: 1 1 0;
+      flex: 1;
       border: none;
       background: transparent;
-      padding: 6px 0;
+      padding: 10px 6px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       cursor: pointer;
       color: #4b5563;
-      text-align: center;
     }
 
     .segmented button.active {
@@ -344,695 +287,1966 @@
       font-weight: 600;
     }
 
-    .results-summary {
-      margin-top: 6px;
-      margin-bottom: 0.75rem;
-      font-size: 0.95rem;
+    .rate-display {
+      padding: 10px 12px;
+      background: #ffffff;
+      border: 1px solid #ccd0d5;
+      border-radius: 10px;
       font-weight: 600;
+      color: #111827;
+    }
+
+    .results-summary {
+      margin: 16px 0 12px;
+      padding: 16px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 16px;
       color: #15803d;
     }
 
-    .results-summary.negative {
-      color: #b3261e;
+    .summary-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 4px;
     }
 
-    .warning {
-      margin-top: 0.25rem;
-      font-size: 0.8rem;
+    .summary-amount {
+      font-size: 2rem;
+      font-weight: 750;
+      line-height: 1.2;
+    }
+
+    .summary-percentage {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .summary-description {
+      font-size: 0.85rem;
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    .results-summary.negative {
+      background: #fef2f2;
+      border-color: #fecaca;
       color: #b3261e;
     }
 
     .results {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns:
+        repeat(auto-fit, minmax(min(220px, 100%), 1fr));
       gap: 12px;
-      margin-top: 8px;
+      margin-top: 12px;
     }
 
     .result-card {
-      padding: 14px;
+      padding: 16px;
       border-radius: 14px;
       background: #f8fafc;
       border: 1px solid #e1e6ee;
     }
 
     .result-title {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: #6b7280;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
+      font-weight: 600;
     }
 
     .result-value {
-      font-size: 1.35rem;
-      font-weight: 700;
-      margin-bottom: 2px;
+      font-size: 1.55rem;
+      font-weight: 750;
+      margin-bottom: 12px;
     }
 
     .result-sub {
-      font-size: 0.83rem;
+      font-size: 0.85rem;
       color: #4b5563;
     }
 
-    .saving-positive {
-      color: #15803d;
+    .breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 7px 0;
+      border-bottom: 1px solid #e5e7eb;
     }
 
-    .saving-negative {
-      color: #b3261e;
+    .breakdown-row:last-child {
+      border-bottom: none;
+    }
+
+    .breakdown-row span:first-child {
+      flex: 1;
+    }
+
+    .breakdown-row span:last-child {
+      white-space: nowrap;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .breakdown-total {
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .tax-benefit {
+      color: #15803d !important;
+    }
+
+    .after-tax-card {
+      margin-top: 12px;
+      padding: 16px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid #e1e6ee;
+    }
+
+    .after-tax-saving {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #15803d;
+      margin: 8px 0;
+    }
+
+    .warning {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      color: #92400e;
     }
 
     .disclaimer {
-      margin-top: 8px;
+      margin-top: 12px;
       font-size: 0.75rem;
       color: #6b7280;
+      line-height: 1.5;
     }
 
-    @media (max-width: 600px) {
-      .card {
-        padding: 18px 14px 16px;
-        border-radius: 18px;
+    .reset-container {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 18px;
+    }
+
+    .reset-btn {
+      background: #15803d;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 999px;
+      border: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover {
+      background: #0f5f2b;
+    }
+
+    .reset-btn:active {
+      transform: translateY(1px);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.2rem;
       }
-      .grid {
-        gap: 10px 12px;
+
+      .container {
+        padding: 16px 12px 24px;
+      }
+
+      .card {
+        padding: 18px 14px;
+      }
+
+      .summary-amount {
+        font-size: 1.8rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
       }
     }
   </style>
 </head>
+
 <body>
+
   <div class="container">
     <div class="card">
+
+      <!-- Header -->
+
       <div class="header-row">
+
         <h1>SmartDirector© Calculator</h1>
-        <button class="learn-more-toggle" type="button" id="learnMoreToggle">
+
+        <button
+          class="learn-more-toggle"
+          type="button"
+          id="learnMoreToggle"
+          aria-expanded="false"
+          aria-controls="learnMorePanel"
+        >
           Learn more
         </button>
+
       </div>
 
+      <!-- Information -->
+
       <div id="learnMorePanel" class="learn-more-panel">
-        Made for Directors of UK Limited companies. Compare making a purchase through your company versus paying for it personally from your take-home income.
-        Assumes you have already used your £12,570 personal tax-free allowance.
-        <p class="disclaimer">
-          This is a simplified calculator based on marginal UK tax and NI rates. It does not account for all edge cases
-          (allowances, thresholds, benefits, etc.) and is for illustration only. It is not tax advice. Please speak to
-          your accountant or tax adviser before making decisions.
+
+        <p>
+          SmartDirector is designed for directors of UK limited
+          companies who want to understand the financial
+          benefits of purchasing through their company rather
+          than using personal income.
         </p>
+
+        <p>
+          <strong>Company earnings required:</strong>
+          The amount of pre-tax company earnings needed to
+          fund the purchase, including any taxes arising
+          when money is extracted personally.
+        </p>
+
+        <p>
+          <strong>Effective after-tax cost:</strong>
+          The reduction in company funds after allowing
+          for applicable Corporation Tax relief.
+        </p>
+
+        <p>
+          <strong>Corporation Tax:</strong>
+          The calculator applies the standard small profits
+          rate, main rate and marginal relief calculation.
+          It also accounts for purchases crossing Corporation
+          Tax thresholds.
+        </p>
+
+        <p>
+          <strong>Personal taxation:</strong>
+          Salary calculations include Income Tax and
+          applicable National Insurance. Dividend calculations
+          include Corporation Tax and personal dividend tax.
+        </p>
+
+        <p>
+          <strong>Assumptions:</strong>
+          The purchase qualifies for immediate, full tax
+          relief, does not create a taxable benefit in kind,
+          and any VAT selected is fully recoverable.
+          Personal tax and dividend allowances are assumed
+          to have been used.
+        </p>
+
+        <p>
+          This calculator assumes a full 12-month company
+          accounting period, no associated companies and
+          no adjustments to augmented profits. Salary Income
+          Tax rates apply to England, Wales and Northern Ireland.
+        </p>
+
+        <p class="disclaimer">
+          Results are illustrative and do not constitute tax
+          advice. Actual tax liabilities may differ depending
+          on individual circumstances, allowances, tax bands,
+          accounting treatment and eligibility for relief.
+        </p>
+
+      </div>
+
+      <!-- Tax year -->
+
+      <div class="section-card">
+
+        <div class="section-title">Tax Year</div>
+
+        <div class="field">
+
+          <label for="taxYear">
+            Personal tax year
+          </label>
+
+          <select id="taxYear">
+
+            <option value="2025">
+              2025/26
+            </option>
+
+            <option value="2026" selected>
+              2026/27
+            </option>
+
+          </select>
+
+          <span class="info-inline">
+            Select the tax year in which you intend
+            to extract the money from your company.
+          </span>
+
+        </div>
+
       </div>
 
       <!-- Purchase details -->
+
       <div class="section-card">
-        <div class="section-title">Purchase Details</div>
+
+        <div class="section-title">
+          Purchase Details
+        </div>
+
         <div class="grid">
+
           <div class="field">
-            <label for="price">Item Price</label>
+
+            <label for="price">
+              Item Price
+            </label>
+
             <div class="inline-input">
+
               <span class="currency-prefix">£</span>
+
               <input
                 id="price"
                 class="price-input"
                 type="text"
                 inputmode="decimal"
                 autocomplete="off"
-                placeholder="e.g. 1,200"
+                placeholder="e.g. 2,500"
               />
+
             </div>
+
+            <span class="info-inline">
+              Enter the total amount you would pay
+              the retailer, including VAT where applicable.
+            </span>
+
           </div>
 
           <div class="field">
+
             <div class="switch-row">
+
               <label class="switch">
-                <input type="checkbox" id="vatOn" checked />
+
+                <input
+                  type="checkbox"
+                  id="vatOn"
+                  aria-label="Reclaim VAT"
+                  checked
+                />
+
                 <span class="slider"></span>
+
               </label>
+
               <span class="switch-label">
-                VAT applies and is included in the price you entered, and your company can reclaim it.
+                The purchase includes VAT that your
+                company can fully reclaim.
               </span>
+
             </div>
 
-            <label for="vatRate">VAT</label>
+            <label for="vatRate">
+              VAT Rate
+            </label>
+
             <select id="vatRate">
-              <option value="0.20" selected>20% (standard)</option>
-              <option value="0.05">5%</option>
-              <option value="0.00">0% (zero-rated)</option>
+
+              <option value="0.20" selected>
+                20% (standard)
+              </option>
+
+              <option value="0.05">
+                5% (reduced)
+              </option>
+
+              <option value="0.00">
+                0% (zero-rated)
+              </option>
+
             </select>
+
           </div>
+
         </div>
+
       </div>
 
       <!-- Company tax details -->
+
       <div class="section-card">
-        <div class="section-title">Company Tax Details</div>
+
+        <div class="section-title">
+          Company Tax Details
+        </div>
+
         <div class="grid">
+
           <div class="field">
-            <label for="corpProfit">Annual Profits</label>
+
+            <label for="corpProfit">
+              Annual Taxable Profits
+            </label>
+
             <div class="slider-wrap">
+
               <input
                 id="corpProfit"
                 type="range"
-                min="50000"
-                max="250000"
+                min="0"
+                max="500000"
                 step="1000"
                 value="50000"
               />
-              <span id="corpProfitValue" class="slider-value">£50,000</span>
+
+              <span
+                id="corpProfitValue"
+                class="slider-value"
+              >
+                £50,000
+              </span>
+
             </div>
+
             <span class="info-inline">
-              Before Corporation Tax, for this financial year. 19% applies for £50,000 or under, and 25% at £250,000+.
+              Estimated annual taxable profits before
+              making this purchase or extracting the
+              money required to fund it.
             </span>
+
           </div>
 
           <div class="field">
-            <label for="corpTaxRate">Corporation Tax Rate</label>
-            <div class="inline-input">
-              <input
-                id="corpTaxRate"
-                type="range"
-                min="19"
-                max="25"
-                step="0.1"
-                value="19.0"
-              />
-              <span id="corpTaxRateDisplay">19.0%</span>
+
+            <label>
+              Effective Corporation Tax Rate
+            </label>
+
+            <div
+              class="rate-display"
+              id="effectiveCorpRate"
+            >
+              19.00%
             </div>
+
             <span class="info-inline">
-              Estimated effective rate based on your profits. You can adjust this manually.
+              Your estimated average Corporation Tax
+              rate across annual taxable profits.
             </span>
+
           </div>
+
+          <div class="field">
+
+            <label>
+              Marginal Corporation Tax Rate
+            </label>
+
+            <div
+              class="rate-display"
+              id="marginalCorpRate"
+            >
+              19.00%
+            </div>
+
+            <span class="info-inline">
+              The rate applying to the last pound of
+              existing taxable profit. Actual relief is
+              calculated across the relevant profit bands.
+            </span>
+
+          </div>
+
+          <div class="field">
+
+            <label>
+              Estimated Annual Corporation Tax
+            </label>
+
+            <div
+              class="rate-display"
+              id="annualCorpTax"
+            >
+              £9,500.00
+            </div>
+
+            <span class="info-inline">
+              Estimated Corporation Tax before
+              the purchase.
+            </span>
+
+          </div>
+
         </div>
+
       </div>
 
-      <!-- Personal Tax -->
+      <!-- Personal tax details -->
+
       <div class="section-card">
-        <div class="section-title">Personal Tax Details</div>
-        <div class="grid">
-          <div class="field">
-            <label>How would you pay yourself?</label>
 
-            <div class="segmented" id="extractionSegment">
-              <button type="button" data-value="dividend" class="active">Dividends</button>
-              <button type="button" data-value="salary">Salary</button>
+        <div class="section-title">
+          Personal Tax Details
+        </div>
+
+        <div class="grid">
+
+          <div class="field">
+
+            <label>
+              How would you pay yourself?
+            </label>
+
+            <div
+              class="segmented"
+              id="extractionSegment"
+            >
+
+              <button
+                type="button"
+                data-value="dividend"
+                class="active"
+                aria-pressed="true"
+              >
+                Dividends
+              </button>
+
+              <button
+                type="button"
+                data-value="salary"
+                aria-pressed="false"
+              >
+                Salary
+              </button>
+
             </div>
 
-            <select id="extractionType" style="display:none;">
-              <option value="dividend" selected>Dividends</option>
-              <option value="salary">Salary</option>
-            </select>
           </div>
 
           <div class="field">
-            <label for="personalTaxRate">Tax Rate</label>
+
+            <label for="personalTaxRate">
+              Personal Tax Rate
+            </label>
+
             <select id="personalTaxRate"></select>
+
             <span class="info-inline">
-              Your marginal tax rate on the dividends/salary used for this purchase.
+              The marginal tax rate applicable to the
+              additional income used for this purchase.
             </span>
+
           </div>
 
-          <div class="field" id="employeeNiField">
-            <label for="employeeNiRate">Employee NI rate</label>
+          <div
+            class="field hidden"
+            id="employeeNiField"
+          >
+
+            <label for="employeeNiRate">
+              Employee National Insurance
+            </label>
+
             <select id="employeeNiRate">
-              <option value="0.08" selected>8% (between £12,570 and £50,270)</option>
-              <option value="0.02">2% (over £50,270)</option>
+
+              <option value="0">
+                0% (no employee NI applicable)
+              </option>
+
+              <option value="0.08" selected>
+                8% (main rate)
+              </option>
+
+              <option value="0.02">
+                2% (upper rate)
+              </option>
+
             </select>
+
             <span class="info-inline">
-              Select 8% unless your total salary (not dividends) is over £50,270.
+              Select the marginal NI rate applicable
+              to your additional salary.
             </span>
+
           </div>
+
+          <div
+            class="field hidden"
+            id="employerNiField"
+          >
+
+            <label for="employerNiRate">
+              Employer National Insurance
+            </label>
+
+            <select id="employerNiRate">
+
+              <option value="0.15" selected>
+                15% (standard rate)
+              </option>
+
+              <option value="0">
+                0% (no additional employer NI)
+              </option>
+
+            </select>
+
+            <span class="info-inline">
+              Select 0% only where no additional
+              employer NI is payable, for example
+              where eligible Employment Allowance
+              fully covers the liability.
+            </span>
+
+          </div>
+
         </div>
+
       </div>
 
-      <!-- Results summary + cards -->
-      <div id="resultsSummary" class="results-summary" style="display:none;"></div>
-      <div id="warningText" class="warning" style="display:none;"></div>
+      <!-- Results -->
 
-      <div class="results" id="resultsContainer">
-        <div class="result-card">
-          <div class="result-title">If the company buys it</div>
-          <div class="result-value" id="companyCost">£–</div>
-          <div class="result-sub" id="companyDetails"></div>
+      <div
+        id="allResults"
+        class="hidden"
+        aria-live="polite"
+      >
+
+        <!-- Headline savings -->
+
+        <div
+          id="resultsSummary"
+          class="results-summary"
+        >
+
+          <div
+            class="summary-label"
+            id="summaryLabel"
+          >
+            Company earnings saved
+          </div>
+
+          <div
+            class="summary-amount"
+            id="savingAmount"
+          >
+            £0.00
+          </div>
+
+          <div
+            class="summary-percentage"
+            id="savingPercentage"
+          >
+            0.0% saving
+          </div>
+
+          <div
+            class="summary-description"
+            id="summaryDescription"
+          ></div>
+
         </div>
 
-        <div class="result-card">
-          <div class="result-title">Overall cost if you buy it personally</div>
-          <div class="result-value" id="personalTotal">£–</div>
-          <div class="result-sub" id="personalBreakdown"></div>
+        <!-- Comparison cards -->
+
+        <div class="results">
+
+          <!-- Business purchase -->
+
+          <div class="result-card">
+
+            <div class="result-title">
+              Company Earnings Required – Business Purchase
+            </div>
+
+            <div
+              class="result-value"
+              id="companyCost"
+            >
+              £0.00
+            </div>
+
+            <div
+              class="result-sub"
+              id="companyDetails"
+            ></div>
+
+          </div>
+
+          <!-- Personal purchase -->
+
+          <div class="result-card">
+
+            <div class="result-title">
+              Company Earnings Required – Personal Purchase
+            </div>
+
+            <div
+              class="result-value"
+              id="personalTotal"
+            >
+              £0.00
+            </div>
+
+            <div
+              class="result-sub"
+              id="personalBreakdown"
+            ></div>
+
+          </div>
+
         </div>
+
+        <!-- After-tax comparison -->
+
+        <div class="after-tax-card">
+
+          <div class="result-title">
+            Impact on Company Funds After Tax
+          </div>
+
+          <div
+            class="result-sub"
+            id="afterTaxBreakdown"
+          ></div>
+
+          <div
+            class="after-tax-saving"
+            id="afterTaxSaving"
+          >
+            £0.00
+          </div>
+
+          <div
+            class="info-inline"
+            id="afterTaxDescription"
+          ></div>
+
+        </div>
+
+        <!-- Warnings -->
+
+        <div
+          id="warningText"
+          class="warning hidden"
+        ></div>
+
+        <div class="disclaimer">
+
+          Estimates assume the business purchase qualifies
+          for full, immediate Corporation Tax relief and
+          does not create a taxable benefit in kind.
+          Personal tax rates are applied on a marginal
+          basis and do not account for crossing personal
+          tax bands.
+
+        </div>
+
       </div>
+
+      <!-- Reset button -->
+
+      <div class="reset-container">
+
+        <button
+          id="resetBtn"
+          class="reset-btn"
+          type="button"
+        >
+          ↺ Reset
+        </button>
+
+      </div>
+
     </div>
   </div>
 
-  <!-- Floating reset button -->
-  <button id="resetBtn" class="floating-reset" type="button">↺ Reset</button>
-
   <script>
-    const EMPLOYER_NI_RATE = 0.138;
 
-    const dividendRates = [
-      { value: 0.0875, label: "8.75% (basic-rate dividends)" },
-      { value: 0.3375, label: "33.75% (higher-rate dividends)" },
-      { value: 0.3935, label: "39.35% (additional-rate dividends)" }
-    ];
+    /*
+      SMARTDIRECTOR
 
-    const salaryRates = [
-      { value: 0.20, label: "20% (basic-rate salary)" },
-      { value: 0.40, label: "40% (higher-rate salary)" },
-      { value: 0.45, label: "45% (additional-rate salary)" }
-    ];
+      Business versus personal purchase
+      tax efficiency calculator.
+
+      All calculations are performed locally.
+      No internet connection is required.
+    */
+
+
+    /* ==========================================
+       TAX CONFIGURATION
+    ========================================== */
+
+    const TAX_YEARS = {
+
+      "2025": {
+
+        dividendRates: [
+          {
+            value: 0.0875,
+            label: "8.75% (basic-rate dividends)"
+          },
+          {
+            value: 0.3375,
+            label: "33.75% (higher-rate dividends)"
+          },
+          {
+            value: 0.3935,
+            label: "39.35% (additional-rate dividends)"
+          }
+        ],
+
+        salaryRates: [
+          {
+            value: 0.20,
+            label: "20% (basic-rate salary)"
+          },
+          {
+            value: 0.40,
+            label: "40% (higher-rate salary)"
+          },
+          {
+            value: 0.45,
+            label: "45% (additional-rate salary)"
+          }
+        ]
+
+      },
+
+      "2026": {
+
+        dividendRates: [
+          {
+            value: 0.1075,
+            label: "10.75% (basic-rate dividends)"
+          },
+          {
+            value: 0.3575,
+            label: "35.75% (higher-rate dividends)"
+          },
+          {
+            value: 0.3935,
+            label: "39.35% (additional-rate dividends)"
+          }
+        ],
+
+        salaryRates: [
+          {
+            value: 0.20,
+            label: "20% (basic-rate salary)"
+          },
+          {
+            value: 0.40,
+            label: "40% (higher-rate salary)"
+          },
+          {
+            value: 0.45,
+            label: "45% (additional-rate salary)"
+          }
+        ]
+
+      }
+
+    };
+
 
     const CT_LOWER_PROFIT = 50000;
+
     const CT_UPPER_PROFIT = 250000;
+
     const CT_RATE_LOW = 0.19;
+
     const CT_RATE_HIGH = 0.25;
 
-    function effectiveCorpRateFromProfit(profit) {
-      if (!isFinite(profit) || profit <= 0) return CT_RATE_LOW;
-      if (profit <= CT_LOWER_PROFIT) return CT_RATE_LOW;
-      if (profit >= CT_UPPER_PROFIT) return CT_RATE_HIGH;
-      const t = (profit - CT_LOWER_PROFIT) / (CT_UPPER_PROFIT - CT_LOWER_PROFIT);
-      return CT_RATE_LOW + t * (CT_RATE_HIGH - CT_RATE_LOW);
+    const CT_MARGINAL_FRACTION = 3 / 200;
+
+
+    let extractionType = "dividend";
+
+
+    /* ==========================================
+       ELEMENT HELPER
+    ========================================== */
+
+    function el(id) {
+
+      return document.getElementById(id);
+
     }
 
-    function estimateProfitFromRate(ratePercent) {
-      const r = ratePercent; // work directly in % (19–25)
 
-      if (!isFinite(r) || r <= 0) return CT_LOWER_PROFIT;
-      if (r <= 19) return CT_LOWER_PROFIT;       // 19% → £50,000
-      if (r >= 25) return CT_UPPER_PROFIT;       // 25% → £250,000
-
-      // Linearly interpolate between 19% and 25%
-      const t = (r - 19) / (25 - 19);            // 0 at 19%, 1 at 25%
-      return CT_LOWER_PROFIT + t * (CT_UPPER_PROFIT - CT_LOWER_PROFIT);
-    }
+    /* ==========================================
+       FORMATTING
+    ========================================== */
 
     function formatMoney(value) {
-      if (!isFinite(value)) return "£–";
-      return "£" + value.toLocaleString("en-GB", {
+
+      if (!Number.isFinite(value)) {
+        return "£–";
+      }
+
+      return value.toLocaleString("en-GB", {
+        style: "currency",
+        currency: "GBP",
         minimumFractionDigits: 2,
         maximumFractionDigits: 2
       });
+
     }
 
-    function formatPercent(value) {
-      if (!isFinite(value)) return "–%";
-      return (value * 100).toFixed(1) + "%";
+
+    function formatWholeMoney(value) {
+
+      return value.toLocaleString("en-GB", {
+        style: "currency",
+        currency: "GBP",
+        maximumFractionDigits: 0
+      });
+
     }
+
+
+    function formatPercent(value, decimals = 1) {
+
+      if (!Number.isFinite(value)) {
+        return "–%";
+      }
+
+      return (value * 100).toFixed(decimals) + "%";
+
+    }
+
 
     function getPriceNumeric() {
-      const input = document.getElementById("price");
-      if (!input) return 0;
-      const raw = input.value || "";
-      const cleaned = raw.replace(/[^0-9.]/g, "");
-      const num = parseFloat(cleaned);
-      return isNaN(num) ? 0 : num;
+
+      const raw = el("price").value.trim();
+
+      const cleaned = raw.replace(/,/g, "");
+
+      if (!/^\d*\.?\d*$/.test(cleaned)) {
+        return 0;
+      }
+
+      const number = Number(cleaned);
+
+      if (!Number.isFinite(number) || number <= 0) {
+        return 0;
+      }
+
+      return Math.min(number, 100000000);
+
     }
+
 
     function formatPriceField() {
-      const input = document.getElementById("price");
-      if (!input) return;
-      const num = getPriceNumeric();
-      if (!num) {
-        input.value = "";
+
+      const price = getPriceNumeric();
+
+      if (price <= 0) {
+
+        el("price").value = "";
         return;
+
       }
 
-      const hasDecimals = !Number.isInteger(num);
-      const options = hasDecimals
-        ? { minimumFractionDigits: 2, maximumFractionDigits: 2 }
-        : { minimumFractionDigits: 0, maximumFractionDigits: 0 };
+      el("price").value = price.toLocaleString("en-GB", {
 
-      input.value = num.toLocaleString("en-GB", options);
+        minimumFractionDigits:
+          Number.isInteger(price) ? 0 : 2,
+
+        maximumFractionDigits: 2
+
+      });
+
     }
 
-    function populatePersonalTaxRates(extractionType) {
-      const select = document.getElementById("personalTaxRate");
+
+    /* ==========================================
+       CORPORATION TAX
+    ========================================== */
+
+    /*
+      Assumptions:
+
+      - Full 12-month accounting period
+      - No associated companies
+      - Augmented profits equal taxable profits
+      - Standard Corporation Tax rules
+    */
+
+    function corporationTax(profit) {
+
+      const taxableProfit = Math.max(0, profit);
+
+      if (taxableProfit <= CT_LOWER_PROFIT) {
+
+        return taxableProfit * CT_RATE_LOW;
+
+      }
+
+      if (taxableProfit >= CT_UPPER_PROFIT) {
+
+        return taxableProfit * CT_RATE_HIGH;
+
+      }
+
+      const mainRateTax =
+        taxableProfit * CT_RATE_HIGH;
+
+      const marginalRelief =
+        (CT_UPPER_PROFIT - taxableProfit) *
+        CT_MARGINAL_FRACTION;
+
+      return mainRateTax - marginalRelief;
+
+    }
+
+
+    function effectiveCorpRateFromProfit(profit) {
+
+      if (profit <= 0) {
+        return 0;
+      }
+
+      return corporationTax(profit) / profit;
+
+    }
+
+
+    function marginalCorpRateFromProfit(profit) {
+
+      if (profit <= CT_LOWER_PROFIT) {
+
+        return CT_RATE_LOW;
+
+      }
+
+      if (profit <= CT_UPPER_PROFIT) {
+
+        return CT_RATE_HIGH +
+          CT_MARGINAL_FRACTION;
+
+      }
+
+      return CT_RATE_HIGH;
+
+    }
+
+
+    function corporationTaxRelief(profit, expense) {
+
+      const originalTax = corporationTax(profit);
+
+      const revisedProfit =
+        Math.max(0, profit - expense);
+
+      const revisedTax =
+        corporationTax(revisedProfit);
+
+      return Math.max(
+        0,
+        originalTax - revisedTax
+      );
+
+    }
+
+
+    /*
+      Calculate the amount of pre-tax profit that
+      must be allocated to generate a specified
+      amount of post-tax distributable funds.
+
+      Uses the actual Corporation Tax difference
+      rather than a single average tax rate.
+    */
+
+    function grossUpForCorporationTax(
+      netRequired,
+      annualProfit
+    ) {
+
+      if (netRequired <= 0) {
+
+        return 0;
+
+      }
+
+      /*
+        If the required amount cannot be funded
+        from existing annual profits, calculate
+        the additional earnings needed above
+        that profit level.
+      */
+
+      const availablePostTaxProfit =
+        annualProfit - corporationTax(annualProfit);
+
+      if (netRequired > availablePostTaxProfit) {
+
+        const remainingNet =
+          netRequired - availablePostTaxProfit;
+
+        let low = 0;
+
+        let high =
+          remainingNet / (1 - 0.265) + 1;
+
+        for (let i = 0; i < 80; i++) {
+
+          const mid = (low + high) / 2;
+
+          const extraTax =
+            corporationTax(annualProfit + mid) -
+            corporationTax(annualProfit);
+
+          const extraNet = mid - extraTax;
+
+          if (extraNet < remainingNet) {
+
+            low = mid;
+
+          } else {
+
+            high = mid;
+
+          }
+
+        }
+
+        return annualProfit + (low + high) / 2;
+
+      }
+
+
+      /*
+        Allocate existing pre-tax profits to
+        fund the dividend.
+      */
+
+      let low = 0;
+
+      let high = annualProfit;
+
+      for (let i = 0; i < 80; i++) {
+
+        const mid = (low + high) / 2;
+
+        const taxAllocated =
+          corporationTax(annualProfit) -
+          corporationTax(annualProfit - mid);
+
+        const netAvailable = mid - taxAllocated;
+
+        if (netAvailable < netRequired) {
+
+          low = mid;
+
+        } else {
+
+          high = mid;
+
+        }
+
+      }
+
+      return (low + high) / 2;
+
+    }
+
+
+    /* ==========================================
+       COMPANY TAX DISPLAY
+    ========================================== */
+
+    function updateCompanyTaxDisplay() {
+
+      const profit =
+        Number(el("corpProfit").value) || 0;
+
+      el("corpProfitValue").textContent =
+        formatWholeMoney(profit);
+
+      el("effectiveCorpRate").textContent =
+        formatPercent(
+          effectiveCorpRateFromProfit(profit),
+          2
+        );
+
+      el("marginalCorpRate").textContent =
+        formatPercent(
+          marginalCorpRateFromProfit(profit),
+          2
+        );
+
+      el("annualCorpTax").textContent =
+        formatMoney(corporationTax(profit));
+
+    }
+
+
+    /* ==========================================
+       PERSONAL TAX OPTIONS
+    ========================================== */
+
+    function populatePersonalTaxRates(
+      preserveSelection = false
+    ) {
+
+      const select = el("personalTaxRate");
+
+      const previousIndex = select.selectedIndex;
+
+      const taxYear = el("taxYear").value;
+
+      const configuration = TAX_YEARS[taxYear];
+
+      const rates = extractionType === "dividend"
+
+        ? configuration.dividendRates
+
+        : configuration.salaryRates;
+
       select.innerHTML = "";
 
-      const rates = extractionType === "dividend" ? dividendRates : salaryRates;
+      rates.forEach(rate => {
 
-      rates.forEach((rate, index) => {
-        const opt = document.createElement("option");
-        opt.value = rate.value;
-        opt.textContent = rate.label;
+        const option =
+          document.createElement("option");
 
-        if (extractionType === "salary" && index === 0) {
-          opt.selected = true;
-        }
-        if (extractionType === "dividend" && index === 1) {
-          opt.selected = true;
-        }
+        option.value = rate.value;
 
-        select.appendChild(opt);
+        option.textContent = rate.label;
+
+        select.appendChild(option);
+
       });
-    }
 
-    function updateNiVisibility(extractionType) {
-      const niField = document.getElementById("employeeNiField");
-      if (extractionType === "salary") {
-        niField.style.display = "flex";
+      if (
+        preserveSelection &&
+        previousIndex >= 0 &&
+        previousIndex < rates.length
+      ) {
+
+        select.selectedIndex = previousIndex;
+
       } else {
-        niField.style.display = "none";
+
+        select.selectedIndex =
+          extractionType === "dividend" ? 1 : 0;
+
       }
+
     }
 
-    let isSyncingCorp = false;
 
-    function updateCorpRateFromProfit() {
-      if (isSyncingCorp) return;
-      isSyncingCorp = true;
+    function updateExtractionType(type) {
 
-      const profitInput = document.getElementById("corpProfit");
-      const profitLabel = document.getElementById("corpProfitValue");
-      const profit = parseFloat(profitInput.value) || 0;
+      extractionType = type;
 
-      if (profitLabel) {
-        profitLabel.textContent = "£" + profit.toLocaleString();
-      }
+      document.querySelectorAll(
+        "#extractionSegment button"
+      ).forEach(button => {
 
-      const rate = effectiveCorpRateFromProfit(profit) * 100;
+        const active =
+          button.dataset.value === type;
 
-      const slider = document.getElementById("corpTaxRate");
-      const display = document.getElementById("corpTaxRateDisplay");
+        button.classList.toggle("active", active);
 
-      slider.value = rate.toFixed(1);
-      display.textContent = rate.toFixed(1) + "%";
+        button.setAttribute(
+          "aria-pressed",
+          String(active)
+        );
+
+      });
+
+      const salarySelected = type === "salary";
+
+      el("employeeNiField").classList.toggle(
+        "hidden",
+        !salarySelected
+      );
+
+      el("employerNiField").classList.toggle(
+        "hidden",
+        !salarySelected
+      );
+
+      populatePersonalTaxRates();
 
       calculate();
-      isSyncingCorp = false;
+
     }
 
-    function updateProfitFromCorpRate() {
-      if (isSyncingCorp) return;
-      isSyncingCorp = true;
 
-      const slider = document.getElementById("corpTaxRate");
-      const display = document.getElementById("corpTaxRateDisplay");
-      const ratePercent = parseFloat(slider.value) || (CT_RATE_LOW * 100);
+    /* ==========================================
+       BREAKDOWN DISPLAY
+    ========================================== */
 
-      display.textContent = ratePercent.toFixed(1) + "%";
+    function breakdownRow(
+      label,
+      amount,
+      benefit = false,
+      total = false
+    ) {
 
-      const estProfit = estimateProfitFromRate(ratePercent);
-      const profitInput = document.getElementById("corpProfit");
-      const profitLabel = document.getElementById("corpProfitValue");
+      const rowClass = total
+        ? "breakdown-row breakdown-total"
+        : "breakdown-row";
 
-      let roundedProfit = Math.round(estProfit / 1000) * 1000;
-      roundedProfit = Math.min(Math.max(roundedProfit, 50000), 250000);
+      const valueClass = benefit
+        ? 'class="tax-benefit"'
+        : "";
 
-      profitInput.value = roundedProfit;
-      if (profitLabel) {
-        profitLabel.textContent = "£" + roundedProfit.toLocaleString();
-      }
+      return `
+        <div class="${rowClass}">
+          <span>${label}</span>
+          <span ${valueClass}>
+            ${formatMoney(amount)}
+          </span>
+        </div>
+      `;
 
-      calculate();
-      isSyncingCorp = false;
     }
 
-    function setDefaults() {
-      const priceInput = document.getElementById("price");
-      if (priceInput) {
-        // default now empty instead of £1,000
-        priceInput.value = "";
-      }
 
-      const defaultProfit = 50000;
-      const profitInput = document.getElementById("corpProfit");
-      const profitLabel = document.getElementById("corpProfitValue");
-      profitInput.value = defaultProfit;
-      if (profitLabel) {
-        profitLabel.textContent = "£" + defaultProfit.toLocaleString();
-      }
-
-      const defaultRatePercent = CT_RATE_LOW * 100;
-      const slider = document.getElementById("corpTaxRate");
-      const display = document.getElementById("corpTaxRateDisplay");
-      slider.value = defaultRatePercent.toFixed(1);
-      display.textContent = defaultRatePercent.toFixed(1) + "%";
-
-      document.getElementById("vatRate").value = "0.20";
-      document.getElementById("vatOn").checked = true;
-      document.getElementById("extractionType").value = "dividend";
-      populatePersonalTaxRates("dividend");
-      document.getElementById("employeeNiRate").value = "0.08";
-      updateNiVisibility("dividend");
-      updateExtractionSegment("dividend");
-    }
+    /* ==========================================
+       MAIN CALCULATOR
+    ========================================== */
 
     function calculate() {
-      const priceInputNumeric = getPriceNumeric();
 
-      const resultsContainer    = document.getElementById("resultsContainer");
-      const resultsSummaryEl    = document.getElementById("resultsSummary");
-      const warningEl           = document.getElementById("warningText");
-      const companyCostEl       = document.getElementById("companyCost");
-      const companyDetailsEl    = document.getElementById("companyDetails");
-      const personalTotalEl     = document.getElementById("personalTotal");
-      const personalBreakdownEl = document.getElementById("personalBreakdown");
+      updateCompanyTaxDisplay();
 
-      // If no item price, hide everything and stop
-      if (!priceInputNumeric || priceInputNumeric <= 0) {
-        if (resultsContainer) resultsContainer.style.display = "none";
+      const price = getPriceNumeric();
 
-        if (resultsSummaryEl) {
-          resultsSummaryEl.style.display = "none";
-          resultsSummaryEl.textContent = "";
-          resultsSummaryEl.classList.remove("negative");
-        }
+      if (price <= 0) {
 
-        if (warningEl) {
-          warningEl.style.display = "none";
-          warningEl.textContent = "";
-        }
-
-        if (companyCostEl) companyCostEl.textContent = "£–";
-        if (companyDetailsEl) companyDetailsEl.textContent = "";
-        if (personalTotalEl) personalTotalEl.textContent = "£–";
-        if (personalBreakdownEl) personalBreakdownEl.textContent = "";
+        el("allResults").classList.add("hidden");
 
         return;
+
       }
 
-      // If we *do* have a price, show results
-      if (resultsContainer) resultsContainer.style.display = "grid";
-      if (resultsSummaryEl) {
-        resultsSummaryEl.style.display = "block";
-        resultsSummaryEl.classList.remove("negative");
-      }
+      el("allResults").classList.remove("hidden");
 
-      const corpTaxRate = (parseFloat(document.getElementById("corpTaxRate").value) || 0) / 100;
-      const vatOn = document.getElementById("vatOn").checked;
-      const vatRate = parseFloat(document.getElementById("vatRate").value) || 0;
-      const extractionType = document.getElementById("extractionType").value;
-      const personalTaxRate = parseFloat(document.getElementById("personalTaxRate").value) || 0;
-      const employeeNiRate = extractionType === "salary"
-        ? parseFloat(document.getElementById("employeeNiRate").value) || 0
-        : 0;
 
-      let netPrice;
-      let grossPriceForPersonal = priceInputNumeric;
+      /* Read user inputs */
 
-      if (vatOn && vatRate > 0) {
-        netPrice = priceInputNumeric / (1 + vatRate);
-      } else {
-        netPrice = priceInputNumeric;
-      }
+      const annualProfit =
+        Number(el("corpProfit").value) || 0;
 
-      const companyCost = netPrice * (1 - corpTaxRate);
-      const personalSpend = grossPriceForPersonal;
+      const vatOn = el("vatOn").checked;
 
-      let personalCost;
-      let warningText = "";
-      let breakdownText = "";
+      const vatRate =
+        Number(el("vatRate").value) || 0;
+
+      const personalTaxRate =
+        Number(el("personalTaxRate").value) || 0;
+
+      const employeeNiRate =
+        extractionType === "salary"
+
+          ? Number(el("employeeNiRate").value) || 0
+
+          : 0;
+
+      const employerNiRate =
+        extractionType === "salary"
+
+          ? Number(el("employerNiRate").value) || 0
+
+          : 0;
+
+      const warnings = [];
+
+
+      /* ========================================
+         BUSINESS PURCHASE
+      ======================================== */
+
+      const netPrice = vatOn
+
+        ? price / (1 + vatRate)
+
+        : price;
+
+      const vatReclaimed = price - netPrice;
+
+      const companyCost = netPrice;
+
+      const businessTaxRelief =
+        corporationTaxRelief(
+          annualProfit,
+          companyCost
+        );
+
+      const effectiveCompanyCost =
+        companyCost - businessTaxRelief;
+
+
+      /* ========================================
+         PERSONAL PURCHASE
+      ======================================== */
+
+      let personalCost = 0;
+
+      let personalAfterTaxCost = 0;
+
+      let personalBreakdown = "";
+
 
       if (extractionType === "dividend") {
-        const denom = (1 - corpTaxRate) * (1 - personalTaxRate);
-        if (denom <= 0.05) {
-          warningText =
-            "Your selected Corporation Tax and dividend tax rates make personal extraction extremely inefficient. " +
-            "Check that the rates reflect your real marginal position.";
-        }
-        personalCost = denom > 0 ? personalSpend / denom : Infinity;
 
-        if (denom > 0 && isFinite(personalCost)) {
-          const preTaxProfit = personalCost;
-          const corpTax = preTaxProfit * corpTaxRate;
-          const postTaxProfit = preTaxProfit - corpTax;
-          const grossDividend = postTaxProfit;
-          const dividendTax = grossDividend * personalTaxRate;
+        /*
+          Calculate the gross dividend required
+          to provide the personal purchase price
+          after dividend tax.
+        */
 
-          breakdownText =
-            `Considers purchase price, ${formatMoney(corpTax)} in Corporation Tax and ` +
-            `${formatMoney(dividendTax)} in dividend tax `;
+        const grossDividend =
+          price / (1 - personalTaxRate);
+
+        const dividendTax =
+          grossDividend - price;
+
+
+        /*
+          Calculate the pre-tax company earnings
+          required to fund the gross dividend.
+        */
+
+        personalCost =
+          grossUpForCorporationTax(
+            grossDividend,
+            annualProfit
+          );
+
+        const allocatedCorpTax =
+          personalCost - grossDividend;
+
+        personalAfterTaxCost = grossDividend;
+
+
+        personalBreakdown =
+
+          breakdownRow(
+            "Item price",
+            price
+          ) +
+
+          breakdownRow(
+            "Dividend tax",
+            dividendTax
+          ) +
+
+          breakdownRow(
+            "Corporation Tax",
+            allocatedCorpTax
+          ) +
+
+          breakdownRow(
+            "Gross dividend required",
+            grossDividend,
+            false,
+            true
+          );
+
+
+        if (
+          grossDividend >
+          annualProfit - corporationTax(annualProfit)
+        ) {
+
+          warnings.push(
+            "The required dividend exceeds the estimated " +
+            "post-tax profit for the year. Additional " +
+            "earnings or existing distributable reserves " +
+            "may be required."
+          );
+
         }
+
       } else {
-        const denom = 1 - personalTaxRate - employeeNiRate;
-        if (denom <= 0.05) {
-          warningText =
-            "With this combination of income tax and NI, taking extra salary is extremely inefficient. " +
-            "Consider whether dividends or a different structure is more realistic.";
-        }
-        personalCost = denom > 0 ? personalSpend * (1 + EMPLOYER_NI_RATE) / denom : Infinity;
 
-        if (denom > 0 && isFinite(personalCost)) {
-          const grossSalary = personalSpend / denom;
-          const incomeTax = grossSalary * personalTaxRate;
-          const employeeNI = grossSalary * employeeNiRate;
-          const employerNI = grossSalary * EMPLOYER_NI_RATE;
+        /* Salary-funded personal purchase */
 
-          breakdownText =
-            `Considers purchase price, ${formatMoney(incomeTax)} in income tax, ` +
-            `${formatMoney(employeeNI)} in employee NI and ` +
-            `${formatMoney(employerNI)} in employer NI `;
+        const netSalaryRate =
+          1 - personalTaxRate - employeeNiRate;
+
+        const grossSalary =
+          price / netSalaryRate;
+
+        const incomeTax =
+          grossSalary * personalTaxRate;
+
+        const employeeNI =
+          grossSalary * employeeNiRate;
+
+        const employerNI =
+          grossSalary * employerNiRate;
+
+        personalCost =
+          grossSalary + employerNI;
+
+
+        /*
+          Salary and employer NI are assumed
+          to be Corporation Tax deductible.
+        */
+
+        const salaryCorpTaxRelief =
+          corporationTaxRelief(
+            annualProfit,
+            personalCost
+          );
+
+        personalAfterTaxCost =
+          personalCost - salaryCorpTaxRelief;
+
+
+        personalBreakdown =
+
+          breakdownRow(
+            "Item price",
+            price
+          ) +
+
+          breakdownRow(
+            "Income Tax",
+            incomeTax
+          ) +
+
+          breakdownRow(
+            "Employee NI",
+            employeeNI
+          ) +
+
+          breakdownRow(
+            "Employer NI",
+            employerNI
+          ) +
+
+          breakdownRow(
+            "Gross salary required",
+            grossSalary,
+            false,
+            true
+          ) +
+
+          breakdownRow(
+            "Corporation Tax relief",
+            -salaryCorpTaxRelief,
+            true
+          );
+
+
+        if (personalCost > annualProfit) {
+
+          warnings.push(
+            "The salary and employer NI cost exceeds " +
+            "the estimated annual taxable profit. " +
+            "Additional funding may be required."
+          );
+
         }
+
       }
 
-      const saving = personalCost - companyCost;
-      const savingPercent = personalCost > 0 ? saving / personalCost : 0;
 
-      companyCostEl.textContent = formatMoney(companyCost);
+      /* ========================================
+         SAVINGS
+      ======================================== */
 
-      let vatText;
-      if (vatOn && vatRate > 0) {
-        vatText =
-          `Assumes the price you entered includes VAT at ${formatPercent(vatRate)}, which your company reclaims. `;
-      } else if (vatRate > 0) {
-        vatText =
-          `VAT is not reclaimed (either not applicable or not claimed). `;
+      const saving =
+        personalCost - companyCost;
+
+      const savingPercent = personalCost > 0
+
+        ? saving / personalCost
+
+        : 0;
+
+      const afterTaxSaving =
+        personalAfterTaxCost -
+        effectiveCompanyCost;
+
+
+      /* ========================================
+         HEADLINE RESULTS
+      ======================================== */
+
+      el("resultsSummary").classList.toggle(
+        "negative",
+        saving < 0
+      );
+
+      if (saving >= 0) {
+
+        el("summaryLabel").textContent =
+          "Company earnings saved";
+
+        el("savingAmount").textContent =
+          formatMoney(saving);
+
+        el("savingPercentage").textContent =
+          formatPercent(savingPercent) + " saving";
+
+        el("summaryDescription").textContent =
+
+          "Buying through your limited company requires " +
+
+          formatMoney(saving) +
+
+          " less in pre-tax company earnings than " +
+
+          "buying the same item personally using " +
+
+          (extractionType === "dividend"
+
+            ? "dividends."
+
+            : "salary.");
+
       } else {
-        vatText = "No VAT reclaimed or VAT not applicable. ";
+
+        el("summaryLabel").textContent =
+          "Additional company earnings required";
+
+        el("savingAmount").textContent =
+          formatMoney(Math.abs(saving));
+
+        el("savingPercentage").textContent =
+          formatPercent(Math.abs(savingPercent)) +
+          " difference";
+
+        el("summaryDescription").textContent =
+          "Under the selected assumptions, buying " +
+          "personally requires less company earnings.";
+
       }
-      const corpText = `Corporation Tax relief at ${formatPercent(corpTaxRate)} on the net cost.`;
 
-      companyDetailsEl.textContent = vatText + corpText;
 
-      personalTotalEl.textContent = formatMoney(personalCost);
-      personalBreakdownEl.textContent = breakdownText || "";
+      /* ========================================
+         BUSINESS PURCHASE DISPLAY
+      ======================================== */
 
-      resultsSummaryEl.classList.remove("negative");
+      el("companyCost").textContent =
+        formatMoney(companyCost);
 
-      if (saving > 0.005) {
-        resultsSummaryEl.textContent =
-          `Using your limited company saves you ${formatMoney(saving)} on this purchase, ` +
-          `which is ${(savingPercent * 100).toFixed(1)}% of the overall cost compared to buying it personally.`;
-      } else if (saving < -0.005) {
-        resultsSummaryEl.textContent =
-          `In this scenario, buying personally is cheaper by ${formatMoney(-saving)} ` +
-          `(${(Math.abs(savingPercent) * 100).toFixed(1)}% difference).`;
-        resultsSummaryEl.classList.add("negative");
+      el("companyDetails").innerHTML =
+
+        breakdownRow(
+          "Item price",
+          price
+        ) +
+
+        breakdownRow(
+          "VAT recovered",
+          -vatReclaimed,
+          true
+        ) +
+
+        breakdownRow(
+          "Corporation Tax relief",
+          -businessTaxRelief,
+          true
+        ) +
+
+        breakdownRow(
+          "Effective after-tax cost",
+          effectiveCompanyCost,
+          false,
+          true
+        );
+
+
+      /* ========================================
+         PERSONAL PURCHASE DISPLAY
+      ======================================== */
+
+      el("personalTotal").textContent =
+        formatMoney(personalCost);
+
+      el("personalBreakdown").innerHTML =
+        personalBreakdown;
+
+
+      /* ========================================
+         AFTER-TAX COMPANY FUNDS
+      ======================================== */
+
+      el("afterTaxBreakdown").innerHTML =
+
+        breakdownRow(
+          "Business purchase",
+          effectiveCompanyCost
+        ) +
+
+        breakdownRow(
+          "Personal purchase",
+          personalAfterTaxCost
+        );
+
+      el("afterTaxSaving").textContent =
+        formatMoney(Math.abs(afterTaxSaving));
+
+      el("afterTaxSaving").style.color =
+
+        afterTaxSaving >= 0
+
+          ? "#15803d"
+
+          : "#b3261e";
+
+      if (afterTaxSaving >= 0) {
+
+        el("afterTaxDescription").textContent =
+          "Estimated additional company funds preserved " +
+          "after tax by purchasing through the business.";
+
       } else {
-        resultsSummaryEl.textContent =
-          "There’s very little difference between company and personal in this scenario.";
+
+        el("afterTaxDescription").textContent =
+          "Estimated additional after-tax company cost " +
+          "of purchasing through the business.";
+
       }
 
-      if (warningText) {
-        warningEl.textContent = warningText;
-        warningEl.style.display = "block";
-      } else {
-        warningEl.style.display = "none";
+
+      /* ========================================
+         WARNINGS
+      ======================================== */
+
+      if (companyCost > annualProfit) {
+
+        warnings.push(
+          "The business purchase exceeds the estimated " +
+          "annual taxable profit. Corporation Tax relief " +
+          "is limited to the current year's estimated " +
+          "tax liability. Potential loss relief in other " +
+          "accounting periods is not included."
+        );
+
       }
+
+      if (price >= 10000) {
+
+        warnings.push(
+          "For larger purchases, check whether the " +
+          "selected personal tax and NI rates apply " +
+          "to the entire amount. Crossing tax bands " +
+          "may change the result."
+        );
+
+      }
+
+      if (warnings.length > 0) {
+
+        el("warningText").textContent =
+          warnings.join(" ");
+
+        el("warningText").classList.remove("hidden");
+
+      } else {
+
+        el("warningText").textContent = "";
+
+        el("warningText").classList.add("hidden");
+
+      }
+
     }
 
-    function updateExtractionSegment(value) {
-      const buttons = document.querySelectorAll("#extractionSegment button");
-      buttons.forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.value === value);
-      });
+
+    /* ==========================================
+       RESET
+    ========================================== */
+
+    function setDefaults() {
+
+      el("price").value = "";
+
+      el("taxYear").value = "2026";
+
+      el("corpProfit").value = "50000";
+
+      el("vatOn").checked = true;
+
+      el("vatRate").value = "0.20";
+
+      el("vatRate").disabled = false;
+
+      el("employeeNiRate").value = "0.08";
+
+      el("employerNiRate").value = "0.15";
+
+      updateExtractionType("dividend");
+
+      updateCompanyTaxDisplay();
+
+      calculate();
+
     }
 
-    document.querySelectorAll("#extractionSegment button").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const value = btn.dataset.value;
-        const select = document.getElementById("extractionType");
-        select.value = value;
 
-        populatePersonalTaxRates(value);
-        updateNiVisibility(value);
-        updateExtractionSegment(value);
-        calculate();
-      });
-    });
+    /* ==========================================
+       EVENT LISTENERS
+    ========================================== */
 
     document.querySelectorAll(
-      "#vatOn, #vatRate, #extractionType, #personalTaxRate, #employeeNiRate"
-    ).forEach(el => {
-      el.addEventListener("input", calculate);
-      el.addEventListener("change", calculate);
+      "#extractionSegment button"
+    ).forEach(button => {
+
+      button.addEventListener("click", () => {
+
+        updateExtractionType(button.dataset.value);
+
+      });
+
     });
 
-    document.getElementById("vatOn").addEventListener("change", (e) => {
-      document.getElementById("vatRate").disabled = !e.target.checked;
+
+    el("taxYear").addEventListener("change", () => {
+
+      populatePersonalTaxRates(true);
+
       calculate();
+
     });
 
-    document.getElementById("corpProfit").addEventListener("input", updateCorpRateFromProfit);
-    document.getElementById("corpTaxRate").addEventListener("input", updateProfitFromCorpRate);
 
-    /* Item price: numeric only + formatting */
-    const priceInputEl = document.getElementById("price");
+    el("vatOn").addEventListener("change", () => {
 
-    priceInputEl.addEventListener("keydown", (e) => {
-      const allowedKeys = [
-        "Backspace",
-        "Delete",
-        "Tab",
-        "Escape",
-        "Enter",
-        "ArrowLeft",
-        "ArrowRight",
-        "Home",
-        "End",
-      ];
+      el("vatRate").disabled =
+        !el("vatOn").checked;
 
-      if (
-        allowedKeys.includes(e.key) ||
-        ((e.ctrlKey || e.metaKey) &&
-          ["a", "c", "v", "x"].includes(e.key.toLowerCase()))
-      ) {
-        return;
-      }
-
-      // Allow digits, dot and comma
-      if (
-        (e.key >= "0" && e.key <= "9") ||
-        e.key === "." ||
-        e.key === ","
-      ) {
-        return;
-      }
-
-      // Block everything else (letters, symbols, etc.)
-      e.preventDefault();
-    });
-
-    priceInputEl.addEventListener("input", (e) => {
-      const cleaned = e.target.value.replace(/[^\d.,]/g, "");
-      if (cleaned !== e.target.value) {
-        e.target.value = cleaned;
-      }
       calculate();
+
     });
 
-    priceInputEl.addEventListener("blur", () => {
+
+    [
+      "vatRate",
+      "personalTaxRate",
+      "employeeNiRate",
+      "employerNiRate"
+    ].forEach(id => {
+
+      el(id).addEventListener(
+        "change",
+        calculate
+      );
+
+    });
+
+
+    el("corpProfit").addEventListener(
+      "input",
+      calculate
+    );
+
+
+    el("price").addEventListener("input", event => {
+
+      let cleaned =
+        event.target.value.replace(/[^\d.,]/g, "");
+
+      const parts = cleaned.split(".");
+
+      if (parts.length > 2) {
+
+        cleaned =
+          parts[0] + "." + parts.slice(1).join("");
+
+      }
+
+      event.target.value = cleaned;
+
+      calculate();
+
+    });
+
+
+    el("price").addEventListener("blur", () => {
+
       formatPriceField();
+
       calculate();
+
     });
 
-    document.getElementById("resetBtn").addEventListener("click", () => {
+
+    el("resetBtn").addEventListener("click", () => {
+
       setDefaults();
-      updateCorpRateFromProfit();
-      calculate();
+
+      window.scrollTo({
+        top: 0,
+        behavior: "auto"
+      });
+
     });
 
-    document.getElementById("learnMoreToggle").addEventListener("click", () => {
-      const panel = document.getElementById("learnMorePanel");
-      const isVisible = panel.style.display === "block";
-      panel.style.display = isVisible ? "none" : "block";
-      document.getElementById("learnMoreToggle").textContent = isVisible ? "Learn more" : "Hide info";
-    });
 
-    window.addEventListener("load", () => {
-      setDefaults();
-      updateCorpRateFromProfit();
-      calculate();
-    });
+    el("learnMoreToggle").addEventListener(
+      "click",
+      () => {
+
+        const panel = el("learnMorePanel");
+
+        const visible =
+          panel.style.display === "block";
+
+        panel.style.display =
+
+          visible ? "none" : "block";
+
+        el("learnMoreToggle").textContent =
+
+          visible ? "Learn more" : "Hide info";
+
+        el("learnMoreToggle").setAttribute(
+          "aria-expanded",
+          String(!visible)
+        );
+
+      }
+    );
+
+
+    /* ==========================================
+       INITIALISE
+    ========================================== */
+
+    setDefaults();
+
   </script>
+
 </body>
 </html>
